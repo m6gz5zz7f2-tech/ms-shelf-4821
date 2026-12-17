@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Строчки"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Мои строчки</title>
 <meta name="claude:search" content="Личная коллекция любимых песен и строчек из них. Каждая песня выглядит как компакт-диск в прозрачном пластиковом кейсе, с обложкой на диске. Интерфейс в духе жидкого стекла, есть светлая и тёмная тема. Можно отмечать избранные строчки, искать и копировать цитаты.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -225,6 +225,15 @@ a.act{text-decoration:none;color:var(--accent)}
 .grid{align-items:start}
 .tile{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%}
 .tile .case{width:100%}
+.moods{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip.tag{padding:4px 11px;font-size:12px;box-shadow:none}
+.chip.tag[aria-pressed="true"]{border-color:var(--accent)}
+#moodbar{gap:6px}
+/* вкладки, поиск и сортировка одной высоты */
+.sticky .seg,.sticky .search,.sorter{height:38px}
+.sticky .seg button,.sorter button{padding-block:0;height:100%;font-size:13px}
+.sticky .search{flex:1 1 180px;padding-block:0;line-height:36px}
+.sticky .seg,.sorter{padding-block:2px}
 </style>
 
 <div class="ambient" aria-hidden="true"></div>
@@ -259,6 +268,7 @@ a.act{text-decoration:none;color:var(--accent)}
         <div class="acts"><button class="act" id="rerand" data-i18n="another">Ещё одна</button></div>
       </div>
       <div class="chips"><button class="chip glass" id="favonly" aria-pressed="false" data-i18n="favorites">★ Избранные</button></div>
+      <div class="chips" id="moodbar"></div>
       <div id="alllines"></div>
     </div>
   </section>
@@ -574,10 +584,12 @@ a.act{text-decoration:none;color:var(--accent)}
     var body=h('div',{class:'body'},
       h('div',{class:'q'},h('span',{},line.text)),
       line.note?h('div',{class:'note'},line.note):null,
+      moodRow(song,line),
       showFrom?h('div',{class:'from'},discNode(song,'mini'),h('span',{},song.title+(song.artist?' — '+song.artist:''))):null,
       h('div',{class:'acts'},
         h('button',{class:'act',onclick:function(){copyText(line.text+'\n— '+song.title+(song.artist?', '+song.artist:''))}},t('copy')),
-        h('button',{class:'act',onclick:function(){editLine(song.id,line.id)}},t('edit'))
+        h('button',{class:'act',onclick:function(){editLine(song.id,line.id)}},t('edit')),
+        h('button',{class:'act',onclick:function(){openCard(song,line)}},t('card'))
       )
     );
     var star=h('button',{class:'star','aria-pressed':line.fav?'true':'false','aria-label':t('favorite'),onclick:function(){
@@ -641,10 +653,12 @@ a.act{text-decoration:none;color:var(--accent)}
   }
 
   function renderAll(){
+    paintMoods();
     var box=$('#alllines');box.textContent='';
     var q=$('#q').value.trim().toLowerCase();
     var items=allLines().filter(function(it){
       if(favOnly&&!it.line.fav)return false;
+      if(mood&&(it.line.moods||[]).indexOf(mood)<0)return false;
       return matches(it.line.text,q)||matches(it.line.note,q)||matches(it.song.title,q)||matches(it.song.artist,q);
     });
     if(!loaded){box.append(h('div',{class:'empty'},t('loading')));return}
@@ -896,6 +910,87 @@ a.act{text-decoration:none;color:var(--accent)}
 
   var AX={"ru": ["Исполнители", "Дата", "А–Я", "Артист"], "en": ["Artists", "Date", "A–Z", "Artist"], "uk": ["Виконавці", "Дата", "А–Я", "Артист"], "be": ["Выканаўцы", "Дата", "А–Я", "Артыст"], "es": ["Artistas", "Fecha", "A–Z", "Artista"], "de": ["Interpreten", "Datum", "A–Z", "Interpret"], "fr": ["Artistes", "Date", "A–Z", "Artiste"]};
   Object.keys(AX).forEach(function(l){['tabArtists','sDate','sName','sArtist'].forEach(function(k,i){I18N[l][k]=AX[l][i]})});
+  var MX={"ru": ["Картинкой", "Поделиться", "Скачать", "Строчка дня", "грустное", "ночное", "злое", "нежное", "радостное", "+ настроение"], "en": ["As image", "Share", "Download", "Line of the day", "sad", "night", "angry", "tender", "happy", "+ mood"], "uk": ["Картинкою", "Поділитися", "Завантажити", "Рядок дня", "сумне", "нічне", "зле", "ніжне", "радісне", "+ настрій"], "be": ["Карцінкай", "Падзяліцца", "Спампаваць", "Радок дня", "сумнае", "начное", "злое", "пяшчотнае", "радаснае", "+ настрой"], "es": ["Como imagen", "Compartir", "Descargar", "Frase del día", "triste", "nocturno", "rabia", "tierno", "alegre", "+ ánimo"], "de": ["Als Bild", "Teilen", "Herunterladen", "Zeile des Tages", "traurig", "Nacht", "wütend", "zärtlich", "froh", "+ Stimmung"], "fr": ["En image", "Partager", "Télécharger", "Vers du jour", "triste", "nuit", "colère", "tendre", "joyeux", "+ humeur"]};
+  var MOODS=['sad','night','angry','tender','happy'], mood='';
+  Object.keys(MX).forEach(function(l){['card','share','download','daily'].concat(MOODS,['addMood']).forEach(function(k,i){I18N[l][k]=MX[l][i]})});
+  function chip(label,on,fn){var b=h('button',{class:'chip glass tag',type:'button','aria-pressed':on?'true':'false'},label);b.addEventListener('click',fn);return b}
+  function paintMoods(){
+    var bar=$('#moodbar');bar.textContent='';
+    MOODS.forEach(function(m){bar.append(chip(t(m),mood===m,function(){mood=mood===m?'':m;renderAll()}))});
+  }
+  function moodRow(song,line){
+    var row=h('div',{class:'moods'}), open=false;
+    function paint(){
+      row.textContent='';
+      var has=line.moods||[];
+      (open?MOODS:MOODS.filter(function(m){return has.indexOf(m)>=0})).forEach(function(m){
+        row.append(chip(t(m),has.indexOf(m)>=0,function(){
+          var s=byId(song.id);if(!s)return;
+          var next=has.indexOf(m)>=0?has.filter(function(x){return x!==m}):has.concat(m);
+          s.lines=s.lines.map(function(l){return l.id===line.id?Object.assign({},l,{moods:next}):l});
+          save(s);
+        }));
+      });
+      if(!open)row.append(chip(t('addMood'),false,function(){open=true;paint()}));
+    }
+    paint();return row;
+  }
+  function loadImg(src){return new Promise(function(res){if(!src)return res(null);var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+  async function drawCard(song,line){
+    var c=document.createElement('canvas'), x=c.getContext('2d');c.width=1080;c.height=1920;
+    var img=await loadImg(COVER_RE.test(song.cover||'')?song.cover:'');
+    try{await document.fonts.load('italic 500 60px Lora',line.text)}catch(e){}
+    x.fillStyle='#10151C';x.fillRect(0,0,1080,1920);
+    if(img){
+      var tiny=document.createElement('canvas');tiny.width=tiny.height=12;tiny.getContext('2d').drawImage(img,0,0,12,12);
+      x.imageSmoothingQuality='high';x.drawImage(tiny,-420,0,1920,1920);
+      x.fillStyle='rgba(6,8,10,.55)';x.fillRect(0,0,1080,1920);
+    }
+    x.save();x.beginPath();x.arc(540,520,330,0,7);x.clip();
+    x.fillStyle='#D9DEE6';x.fillRect(210,190,660,660);
+    if(img)x.drawImage(img,210,190,660,660);
+    x.restore();
+    x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.arc(540,520,70,0,7);x.fill();
+    x.fillStyle='#10151C';x.beginPath();x.arc(540,520,30,0,7);x.fill();
+    var size=68, rows;
+    for(;;size-=4){
+      x.font='italic 500 '+size+'px Lora, Georgia, serif';rows=[];
+      line.text.split('\n').forEach(function(part){
+        var cur='';
+        part.split(' ').forEach(function(w){
+          var next=cur?cur+' '+w:w;
+          if(cur&&x.measureText(next).width>900){rows.push(cur);cur=w}else cur=next;
+        });
+        rows.push(cur);
+      });
+      if(rows.length*size*1.45<=700||size<=28)break;
+    }
+    x.textAlign='center';x.fillStyle='#fff';
+    rows.forEach(function(r,i){x.fillText(r,540,1010+i*size*1.45,940)});
+    x.font='700 40px Manrope, sans-serif';x.fillText(song.title,540,1780,940);
+    x.fillStyle='rgba(255,255,255,.7)';x.font='500 34px Manrope, sans-serif';x.fillText(song.artist||'',540,1832,940);
+    return c;
+  }
+  async function openCard(song,line){
+    var c=await drawCard(song,line);
+    c.toBlob(function(blob){
+      var box=sheet(t('card')), url=c.toDataURL('image/png');
+      var file=new File([blob],'line.png',{type:'image/png'});
+      box.append(h('img',{src:url,alt:line.text,style:'max-height:55vh;align-self:center;border-radius:16px'}));
+      if(navigator.canShare&&navigator.canShare({files:[file]}))box.append(button('share',function(){navigator.share({files:[file]}).catch(function(){})},'btn'));
+      box.append(h('a',{class:'act',href:url,download:'line.png'},t('download')),button('close',closeSheet));
+    },'image/png');
+  }
+  function dailyLine(){
+    var day=new Date().toDateString(), all=allLines();
+    if(!all.length||get('moi-strochki-day')===day||$('#layer').firstChild||location.hash)return;
+    set('moi-strochki-day',day);
+    all.sort(function(a,b){return added(a.line)-added(b.line)});
+    var it=all[Math.floor(Math.random()*Math.ceil(all.length*.7))];
+    var box=sheet(t('daily'));
+    box.append(h('div',{class:'q'},it.line.text),h('div',{class:'from'},discNode(it.song,'mini'),h('span',{},it.song.title+(it.song.artist?' — '+it.song.artist:''))),button('close',closeSheet,'btn'));
+  }
+
   var CID='moi-strochki-sp-cid', TOK='moi-strochki-sp-token', VER='moi-strochki-sp-verifier';
   function redirectUri(){return location.origin+location.pathname}
   function tok(){try{return JSON.parse(get(TOK)||'null')}catch(e){return null}}
@@ -1004,7 +1099,7 @@ a.act{text-decoration:none;color:var(--accent)}
 
   applyStatic();
   render();
-  boot().then(spReturn);
+  boot().then(spReturn).then(function(){if(loaded)dailyLine()});
 })();
 </script>
 

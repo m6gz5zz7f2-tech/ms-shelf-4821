@@ -1,0 +1,1 @@
+{"name": "Мои строчки", "short_name": "Строчки", "start_url": "./", "display": "standalone", "background_color": "#06080A", "theme_color": "#06080A", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
