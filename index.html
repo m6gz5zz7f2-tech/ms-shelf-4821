@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Строчки"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" content="#2668F6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Строчки"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Мои строчки</title>
 <meta name="claude:search" content="Личная коллекция любимых песен и строчек из них. Каждая песня выглядит как компакт-диск в прозрачном пластиковом кейсе, с обложкой на диске. Интерфейс в духе жидкого стекла, есть светлая и тёмная тема. Можно отмечать избранные строчки, искать и копировать цитаты.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -969,51 +969,66 @@ a.act{text-decoration:none;color:var(--accent)}
     })});
     return out.map(function(c){var f=Math.min(1,150/Math.max.apply(null,c.concat(1)));return c.map(function(v){return Math.round(v*f)})});
   }
+  function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+  function ell(x,s,max){if(x.measureText(s).width<=max)return s;while(s.length>1&&x.measureText(s+'…').width>max)s=s.slice(0,-1);return s.trim()+'…'}
+  /* карточка 1080×1920: цвета обложки, крупная строчка, внизу обложка с названием, как в лирик-шеринге Spotify и Apple Music */
   async function drawCard(song,line){
-    var c=document.createElement('canvas'), x=c.getContext('2d');c.width=1080;c.height=1920;
+    var W=1080,H=1920,M=96,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;
     var img=await loadImg(COVER_RE.test(song.cover||'')?song.cover:'');
-    var shell=await cssImg('shell'), hub=await cssImg('hub');
-    try{await document.fonts.load('600 60px Manrope',line.text);await document.fonts.load('800 40px Manrope',song.title)}catch(e){}
+    try{await document.fonts.load('700 60px Manrope',line.text);await document.fonts.load('800 40px Manrope',song.title);await document.fonts.load('600 30px Manrope',t('app'))}catch(e){}
     var pal=img?palette(img):[[58,74,110],[110,70,100],[40,90,100]];
-    x.fillStyle='rgb('+pal[0].map(function(v){return Math.round(v*.45)})+')';x.fillRect(0,0,1080,1920);
-    [[0,[150,200],1300],[1,[1080,900],1200],[2,[100,1800],1300]].forEach(function(b){
-      var col=pal[b[0]], g=x.createRadialGradient(b[1][0],b[1][1],0,b[1][0],b[1][1],b[2]);
-      g.addColorStop(0,'rgba('+col+',.95)');g.addColorStop(1,'rgba('+col+',0)');
-      x.fillStyle=g;x.fillRect(0,0,1080,1920);
+    var rgb=function(c,k,a){return 'rgba('+c.map(function(v){return Math.round(v*k)})+','+(a==null?1:a)+')'};
+    x.fillStyle=rgb(pal[0],.4);x.fillRect(0,0,W,H);
+    [[0,160,240,1300,.95],[1,1020,860,1150,.8],[2,200,1720,1300,.9]].forEach(function(b){
+      var g=x.createRadialGradient(b[1],b[2],0,b[1],b[2],b[3]);
+      g.addColorStop(0,rgb(pal[b[0]],1,b[4]));g.addColorStop(1,rgb(pal[b[0]],1,0));x.fillStyle=g;x.fillRect(0,0,W,H);
     });
+    var sc=x.createLinearGradient(0,0,0,H);
+    sc.addColorStop(0,'rgba(0,0,0,.08)');sc.addColorStop(.5,'rgba(0,0,0,0)');sc.addColorStop(1,'rgba(0,0,0,.4)');
+    x.fillStyle=sc;x.fillRect(0,0,W,H);
     var n=document.createElement('canvas');n.width=n.height=256;
     var ng=n.getContext('2d'), nd=ng.createImageData(256,256);
-    for(var i=0;i<nd.data.length;i+=4){var v=Math.random()*255;nd.data[i]=nd.data[i+1]=nd.data[i+2]=v;nd.data[i+3]=22}
-    ng.putImageData(nd,0,0);x.fillStyle=x.createPattern(n,'repeat');x.fillRect(0,0,1080,1920);
-    var W=900,H=W*618/681,X=90,Y=120, D=W*534/681, dx=X+W*.1747, dy=Y+H*.0728, mx=dx+D/2, my=dy+D/2;
-    x.save();x.beginPath();x.arc(mx,my,D/2,0,7);x.clip();
-    x.fillStyle='#D9DEE6';x.fillRect(dx,dy,D,D);
-    if(img)x.drawImage(img,dx,dy,D,D);
-    if(x.createConicGradient){
-      var sh=x.createConicGradient(-1.4,mx,my);
-      [[0,0],[.11,.28],[.18,0],[.5,0],[.58,.22],[.66,0],[1,0]].forEach(function(s){sh.addColorStop(s[0],'rgba(255,255,255,'+s[1]+')')});
-      x.fillStyle=sh;x.fillRect(dx,dy,D,D);
-    }
-    x.restore();
-    var hd=D*97/267;if(hub)x.drawImage(hub,mx-hd/2,my-hd/2,hd,hd);
-    if(shell)x.drawImage(shell,X,Y,W,H);
-    var size=58, rows;
-    for(;;size-=3){
-      x.font='600 '+size+'px Manrope, sans-serif';rows=[];
+    for(var i=0;i<nd.data.length;i+=4){var v=Math.random()*255;nd.data[i]=nd.data[i+1]=nd.data[i+2]=v;nd.data[i+3]=12}
+    ng.putImageData(nd,0,0);x.fillStyle=x.createPattern(n,'repeat');x.fillRect(0,0,W,H);
+    /* знак приложения */
+    x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=3.5;
+    x.beginPath();x.arc(M+22,128,22,0,7);x.stroke();x.beginPath();x.arc(M+22,128,6,0,7);x.stroke();
+    x.textAlign='left';x.fillStyle='rgba(255,255,255,.8)';x.font='600 30px Manrope, sans-serif';x.fillText(t('app'),M+62,139);
+    /* строчка */
+    var maxW=W-2*M, size=92, lh=1.2, rows;
+    for(;;size-=4){
+      x.font='700 '+size+'px Manrope, sans-serif';rows=[];
       line.text.split('\n').forEach(function(part){
         var cur='';
         part.split(' ').forEach(function(w){
           var next=cur?cur+' '+w:w;
-          if(cur&&x.measureText(next).width>900){rows.push(cur);cur=w}else cur=next;
+          if(cur&&x.measureText(next).width>maxW){rows.push(cur);cur=w}else cur=next;
         });
         rows.push(cur);
       });
-      if(rows.length*size*1.4<=640||size<=26)break;
+      if(rows.length*size*lh<=1020||size<=40)break;
     }
-    x.textAlign='left';x.fillStyle='#fff';
-    rows.forEach(function(r,i){x.fillText(r,90,1070+i*size*1.4,900)});
-    x.font='800 40px Manrope, sans-serif';x.fillText(song.title,90,1784,900);
-    x.fillStyle='rgba(255,255,255,.72)';x.font='500 34px Manrope, sans-serif';x.fillText(song.artist||'',90,1836,900);
+    var bh=rows.length*size*lh, y0=830-bh/2;
+    x.save();x.shadowColor='rgba(0,0,0,.18)';x.shadowBlur=28;x.shadowOffsetY=6;x.fillStyle='#fff';
+    rows.forEach(function(r,i){x.fillText(r,M,y0+(i+.5)*lh*size+size*.36,maxW)});
+    x.restore();
+    /* обложка + подпись */
+    var T=176, ty=H-128-T;
+    x.save();x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=44;x.shadowOffsetY=16;x.fillStyle='#222';rr(x,M,ty,T,T,30);x.fill();x.restore();
+    x.save();rr(x,M,ty,T,T,30);x.clip();
+    if(img)x.drawImage(img,M,ty,T,T);
+    else{
+      var fg=x.createLinearGradient(M,ty,M+T,ty+T);fg.addColorStop(0,rgb(pal[0],1.25));fg.addColorStop(1,rgb(pal[1],.8));
+      x.fillStyle=fg;x.fillRect(M,ty,T,T);
+      x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=5;
+      x.beginPath();x.arc(M+T/2,ty+T/2,46,0,7);x.stroke();x.beginPath();x.arc(M+T/2,ty+T/2,11,0,7);x.stroke();
+    }
+    x.restore();
+    x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=2;rr(x,M+1,ty+1,T-2,T-2,29);x.stroke();
+    var tx=M+T+40, tw=W-M-tx, hasA=!!song.artist;
+    x.fillStyle='#fff';x.font='800 46px Manrope, sans-serif';
+    x.fillText(ell(x,song.title,tw),tx,ty+T/2+(hasA?-8:16),tw);
+    if(hasA){x.fillStyle='rgba(255,255,255,.7)';x.font='500 36px Manrope, sans-serif';x.fillText(ell(x,song.artist,tw),tx,ty+T/2+46,tw)}
     return c;
   }
   async function openCard(song,line){
@@ -1021,7 +1036,7 @@ a.act{text-decoration:none;color:var(--accent)}
     c.toBlob(function(blob){
       var box=sheet(t('card')), url=c.toDataURL('image/png');
       var file=new File([blob],'line.png',{type:'image/png'});
-      box.append(h('img',{src:url,alt:line.text,style:'max-height:55vh;align-self:center;border-radius:16px'}));
+      box.append(h('img',{src:url,alt:line.text,style:'max-height:58vh;align-self:center;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.28)'}));
       if(navigator.canShare&&navigator.canShare({files:[file]}))box.append(button('share',function(){navigator.share({files:[file]}).catch(function(){})},'btn'));
       box.append(h('a',{class:'act',href:url,download:'line.png'},t('download')),button('close',closeSheet));
     },'image/png');
