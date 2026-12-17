@@ -975,7 +975,7 @@ a.act{text-decoration:none;color:var(--accent)}
   async function drawCard(song,line){
     var W=1080,H=1920,M=96,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;
     var img=await loadImg(COVER_RE.test(song.cover||'')?song.cover:'');
-    try{await document.fonts.load('700 60px Manrope',line.text);await document.fonts.load('800 40px Manrope',song.title);await document.fonts.load('600 30px Manrope',t('app'))}catch(e){}
+    try{await document.fonts.load('700 60px Manrope',line.text);await document.fonts.load('800 40px Manrope',song.title)}catch(e){}
     var pal=img?palette(img):[[58,74,110],[110,70,100],[40,90,100]];
     var rgb=function(c,k,a){return 'rgba('+c.map(function(v){return Math.round(v*k)})+','+(a==null?1:a)+')'};
     x.fillStyle=rgb(pal[0],.4);x.fillRect(0,0,W,H);
@@ -990,10 +990,6 @@ a.act{text-decoration:none;color:var(--accent)}
     var ng=n.getContext('2d'), nd=ng.createImageData(256,256);
     for(var i=0;i<nd.data.length;i+=4){var v=Math.random()*255;nd.data[i]=nd.data[i+1]=nd.data[i+2]=v;nd.data[i+3]=12}
     ng.putImageData(nd,0,0);x.fillStyle=x.createPattern(n,'repeat');x.fillRect(0,0,W,H);
-    /* знак приложения */
-    x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=3.5;
-    x.beginPath();x.arc(M+22,128,22,0,7);x.stroke();x.beginPath();x.arc(M+22,128,6,0,7);x.stroke();
-    x.textAlign='left';x.fillStyle='rgba(255,255,255,.8)';x.font='600 30px Manrope, sans-serif';x.fillText(t('app'),M+62,139);
     /* строчка */
     var maxW=W-2*M, size=92, lh=1.2, rows;
     for(;;size-=4){
