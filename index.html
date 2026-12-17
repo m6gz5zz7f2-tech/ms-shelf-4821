@@ -205,6 +205,22 @@ a.act{text-decoration:none;color:var(--accent)}
 .from{margin-top:16px;padding-top:12px;border-top:1px solid var(--glass-lo);font-weight:600}
 .acts .act{font-weight:500;opacity:.75}
 .acts .act:hover{opacity:1;color:var(--fg)}
+/* подстройка под экран */
+.grid{grid-template-columns:repeat(auto-fill,minmax(clamp(130px,22vw,180px),1fr))}
+#v-song{max-width:640px;margin:0 auto}
+@media (max-width:420px){
+  h1{font-size:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+  .q{font-size:19px}.line{padding:18px 14px 10px 16px}.sortrow .sorter button{padding:6px 10px}
+}
+@media (min-width:900px){
+  .wrap{max-width:960px}
+  .scrim{align-items:center}
+  .sheet{border-radius:28px;border-bottom:1px solid var(--glass-edge);max-height:90%}
+  #alllines{columns:2;column-gap:14px}
+  #alllines .line{break-inside:avoid}
+}
+@media (min-width:1400px){.wrap{max-width:1040px;zoom:1.15}}
+@media (min-width:2000px){.wrap{zoom:1.4}}
 </style>
 
 <div class="ambient" aria-hidden="true"></div>
