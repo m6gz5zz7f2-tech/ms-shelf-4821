@@ -2,7 +2,7 @@
 <title>Мои строчки</title>
 <meta name="claude:search" content="Личная коллекция любимых песен и строчек из них. Каждая песня выглядит как компакт-диск в прозрачном пластиковом кейсе, с обложкой на диске. Интерфейс в духе жидкого стекла, есть светлая и тёмная тема. Можно отмечать избранные строчки, искать и копировать цитаты.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@1,500&display=swap">
 <style>
 /* Layout: фон с мягкими бликами, плавающие стеклянные панели, песни как прозрачные кейсы с дисками в сетке.
    Кейс: шарнир слева с белой этикеткой, внутренняя рамка-лоток, диск со ступицей, как на референсе. */
@@ -136,7 +136,6 @@ textarea.field{resize:vertical;min-height:84px}
 .line{padding:16px;border-radius:22px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
 .line .body{flex:1;min-width:0}
 .q{font-size:20px;line-height:1.38;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
-.q span{background:linear-gradient(transparent 62%,var(--mark) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .note{color:var(--muted);font-size:14px;margin-top:6px;overflow-wrap:anywhere}
 .from{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:10px;overflow-wrap:anywhere}
 .acts{display:flex;gap:2px;margin-top:6px;flex-wrap:wrap}
@@ -199,6 +198,13 @@ a.act{text-decoration:none;color:var(--accent)}
 .artist b{flex:1;min-width:0;overflow-wrap:anywhere}
 .artist small{color:var(--muted);font-size:13px}
 .disc.mid{width:48px;flex:none}
+/* строчки: цитаты из буклета */
+.line{padding:22px 18px 12px 22px;border-radius:24px;margin-bottom:14px}
+.q{font:italic 500 22px/1.5 'Lora',Georgia,serif;letter-spacing:0;text-wrap:pretty}
+.note{margin-top:12px;font-size:13px;line-height:1.5}
+.from{margin-top:16px;padding-top:12px;border-top:1px solid var(--glass-lo);font-weight:600}
+.acts .act{font-weight:500;opacity:.75}
+.acts .act:hover{opacity:1;color:var(--fg)}
 </style>
 
 <div class="ambient" aria-hidden="true"></div>
