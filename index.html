@@ -1,0 +1,909 @@
+<!doctype html><html><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Мои строчки</title>
+<meta name="claude:search" content="Личная коллекция любимых песен и строчек из них. Каждая песня выглядит как компакт-диск в прозрачном пластиковом кейсе, с обложкой на диске. Интерфейс в духе жидкого стекла, есть светлая и тёмная тема. Можно отмечать избранные строчки, искать и копировать цитаты.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: фон с мягкими бликами, плавающие стеклянные панели, песни как прозрачные кейсы с дисками в сетке.
+   Кейс: шарнир слева с белой этикеткой, внутренняя рамка-лоток, диск со ступицей, как на референсе. */
+:root{
+  --bg:#D9DEE6; --fg:#10151C; --muted:#586272; --accent:#0A74E6; --accent-fg:#FFFFFF; --mark:rgba(10,116,230,.18);
+  --glass:rgba(255,255,255,.45); --glass-strong:rgba(255,255,255,.72); --glass-edge:rgba(255,255,255,.8);
+  --glass-hi:rgba(255,255,255,.95); --glass-lo:rgba(20,30,50,.07);
+  --edge:rgba(30,42,62,.55); --edge-hi:rgba(255,255,255,.95); --case-bg:rgba(255,255,255,.3); --glare:rgba(255,255,255,.42); --case-shadow:rgba(30,45,70,.3);
+  --shadow:0 10px 30px rgba(30,45,70,.16); --scrim:rgba(20,28,40,.38); --sheet-bg:rgba(240,243,248,.9);
+  --hub-clear:rgba(120,132,148,.5); --hub-ring:rgba(255,255,255,.9);
+  --ambient:radial-gradient(60% 40% at 8% 0%,rgba(255,255,255,.95),transparent 70%),radial-gradient(50% 40% at 100% 28%,rgba(150,190,240,.5),transparent 70%),radial-gradient(60% 45% at 20% 100%,rgba(255,255,255,.75),transparent 70%);
+  --font:'Manrope',-apple-system,'Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#06080A; --fg:#F1F4F8; --muted:#97A1AE; --accent:#8CCBFF; --accent-fg:#04121F; --mark:rgba(140,203,255,.26);
+    --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.15); --glass-edge:rgba(255,255,255,.22);
+    --glass-hi:rgba(255,255,255,.5); --glass-lo:rgba(255,255,255,.05);
+    --edge:rgba(255,255,255,.66); --edge-hi:rgba(255,255,255,.98); --case-bg:rgba(255,255,255,.055); --glare:rgba(255,255,255,.1); --case-shadow:rgba(0,0,0,.65);
+    --shadow:0 14px 40px rgba(0,0,0,.65); --scrim:rgba(0,0,0,.6); --sheet-bg:rgba(22,25,30,.85);
+    --hub-clear:rgba(6,8,10,.8); --hub-ring:rgba(255,255,255,.4);
+    --ambient:radial-gradient(55% 35% at 12% 0%,rgba(255,255,255,.14),transparent 70%),radial-gradient(45% 35% at 100% 30%,rgba(120,170,230,.13),transparent 70%),radial-gradient(60% 40% at 25% 100%,rgba(255,255,255,.08),transparent 70%);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#06080A; --fg:#F1F4F8; --muted:#97A1AE; --accent:#8CCBFF; --accent-fg:#04121F; --mark:rgba(140,203,255,.26);
+  --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.15); --glass-edge:rgba(255,255,255,.22);
+  --glass-hi:rgba(255,255,255,.5); --glass-lo:rgba(255,255,255,.05);
+  --edge:rgba(255,255,255,.66); --edge-hi:rgba(255,255,255,.98); --case-bg:rgba(255,255,255,.055); --glare:rgba(255,255,255,.1); --case-shadow:rgba(0,0,0,.65);
+  --shadow:0 14px 40px rgba(0,0,0,.65); --scrim:rgba(0,0,0,.6); --sheet-bg:rgba(22,25,30,.85);
+  --hub-clear:rgba(6,8,10,.8); --hub-ring:rgba(255,255,255,.4);
+  --ambient:radial-gradient(55% 35% at 12% 0%,rgba(255,255,255,.14),transparent 70%),radial-gradient(45% 35% at 100% 30%,rgba(120,170,230,.13),transparent 70%),radial-gradient(60% 40% at 25% 100%,rgba(255,255,255,.08),transparent 70%);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  background:var(--bg); color:var(--fg); font:16px/1.45 var(--font);
+  padding-block:20px 120px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--ambient)}
+.wrap{max-width:760px;margin:0 auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+
+/* жидкое стекло */
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+  border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 var(--glass-lo),var(--shadow);
+}
+
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+h1{font-size:36px;line-height:1.02}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:50%}
+.sync{font:400 11px/1.3 var(--mono);color:var(--muted);text-align:right}
+select.field option{color:#000;background:#fff}
+.hit{display:flex;gap:12px;align-items:center}
+.hit img{width:44px;height:44px;border-radius:4px;flex:none}
+
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;padding:6px 0 12px;display:flex;gap:8px;align-items:center}
+.seg{display:flex;padding:3px;border-radius:999px;flex:none}
+.seg button{padding:8px 13px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button[aria-selected="true"]{color:var(--fg);background:var(--glass-strong);box-shadow:inset 0 1px 0 var(--glass-hi),0 2px 8px rgba(0,0,0,.12)}
+.search{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 16px;border-radius:999px;color:var(--fg)}
+.search::placeholder,.field::placeholder{color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px}
+.tile{display:block;text-align:left;min-width:0}
+.tile .info{padding:10px 2px 0}
+.tile .t{font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.tile .a{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.tile .n{font:400 11px/1.4 var(--mono);color:var(--muted);margin-top:4px;letter-spacing:.02em}
+
+/* кейс: векторный прозрачный бокс, под диском задняя часть, поверх блики */
+.case{position:relative;aspect-ratio:1}
+.case::before{content:"";position:absolute;left:6%;right:4%;top:12%;bottom:-2%;border-radius:10px;background:var(--case-shadow);filter:blur(16px);z-index:-1}
+.plate{position:absolute;left:3%;top:6%;width:94%;height:88%;border-radius:2.4%;background:var(--case-bg);
+  -webkit-backdrop-filter:blur(2px) brightness(1.12);backdrop-filter:blur(2px) brightness(1.12)}
+.cs{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.k{fill:none;stroke:var(--edge);stroke-width:.45;stroke-linejoin:round;stroke-linecap:round}
+.kh{fill:none;stroke:var(--edge-hi);stroke-width:.32;opacity:.85;stroke-linecap:round}
+.kf{fill:var(--case-bg)}
+.kw{fill:rgba(255,255,255,.94);stroke:var(--edge);stroke-width:.25}
+.hc{fill:var(--hub-clear)}
+.gl{fill:var(--glare)}
+.sp{fill:rgba(255,255,255,.95)}
+
+/* диск */
+.disc{position:relative;border-radius:50%;aspect-ratio:1;box-shadow:0 3px 12px rgba(0,0,0,.28)}
+.disc>i{position:absolute;display:block}
+.face{inset:0;border-radius:50%;background-size:cover;background-position:center}
+.face.nocov{background:conic-gradient(from 25deg,#fafbfc,#e2e6ec,#ffffff,#d8dde4,#fafbfc,#e5e9ee,#ffffff,#dce1e7,#fafbfc)}
+.face.nocov::after{content:"";position:absolute;inset:17%;border-radius:50%;border:1px solid rgba(0,0,0,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.sheen{inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 10deg,rgba(255,255,255,0) 0 6%,rgba(255,255,255,.5) 11%,rgba(255,255,255,0) 17% 50%,rgba(255,255,255,.42) 57%,rgba(255,255,255,0) 64%)}
+.hub{left:32%;top:32%;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,transparent 0 40%,rgba(255,255,255,.95) 41% 43.5%,rgba(255,255,255,.3) 44.5% 90%,rgba(255,255,255,.85) 91% 95%,rgba(255,255,255,.35) 96%);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.case .disc.in{position:absolute;width:70%;left:22.5%;top:15%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.disc.mini{width:24px;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.disc.big{width:92px}
+.spin .face{animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (hover:hover){.tile:hover .case .disc.in{transform:translateX(3%) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.spin .face{animation:none}.case .disc.in{transition:none}.tile:hover .case .disc.in{transform:none}}
+
+.empty{padding:40px 8px;color:var(--muted);text-align:center}
+.empty b{display:block;font-size:20px;color:var(--fg);margin-bottom:6px}
+
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.pill{padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px}
+.hero{max-width:300px;margin:0 auto 20px}
+.stitle{font-size:30px;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.sartist{color:var(--muted);margin:4px 0 6px;text-align:center;overflow-wrap:anywhere}
+#ext{margin:0 0 18px;justify-content:center}
+.compose{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;padding:14px;border-radius:22px}
+.field{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;color:var(--fg);background:var(--glass);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi)}
+textarea.field{resize:vertical;min-height:84px}
+.btn{align-self:flex-start;padding:11px 18px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.2)}
+.btn.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.btn.danger{background:transparent;color:var(--accent);border:1px solid var(--accent);box-shadow:none}
+#pastebtn{margin-bottom:18px}
+
+.line{padding:16px;border-radius:22px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.line .body{flex:1;min-width:0}
+.q{font-size:20px;line-height:1.38;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.q span{background:linear-gradient(transparent 62%,var(--mark) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{color:var(--muted);font-size:14px;margin-top:6px;overflow-wrap:anywhere}
+.from{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+.acts{display:flex;gap:2px;margin-top:6px;flex-wrap:wrap}
+.act{font-size:13px;font-weight:600;color:var(--muted);padding:6px 12px 6px 0}
+a.act{text-decoration:none;color:var(--accent)}
+.star{font-size:24px;line-height:1;color:var(--muted);opacity:.45;min-width:30px;min-height:30px;padding:2px 0 0}
+.star[aria-pressed="true"]{color:var(--accent);opacity:1}
+.chips{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted)}
+.chip[aria-pressed="true"]{color:var(--accent);background:var(--glass-strong)}
+.rand{border-radius:24px;padding:18px;margin-bottom:18px}
+.rand .lab{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:50%;background:var(--glass-strong);font-size:34px;font-weight:500;line-height:1;color:var(--accent);z-index:5;display:flex;align-items:center;justify-content:center}
+.scrim{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:20;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{width:100%;max-width:640px;background:var(--sheet-bg);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);
+  border:1px solid var(--glass-edge);border-bottom:0;box-shadow:inset 0 1px 0 var(--glass-hi);
+  border-radius:28px 28px 0 0;padding:22px max(16px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:92%;overflow:auto}
+.sheet h3{font-size:22px}
+.sheet label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.cov{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.covbtns{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--glass-strong);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid var(--glass-edge);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:30;max-width:calc(100% - 32px);box-shadow:var(--shadow)}
+.warn{font-size:13px;color:var(--muted);padding:2px 0}
+#picks{display:flex;flex-direction:column;gap:6px}
+.pick{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:14px;font-size:16px;overflow-wrap:anywhere;background:var(--glass);border:1px solid var(--glass-edge)}
+.pick[aria-pressed="true"]{border-color:var(--accent);background:var(--mark)}
+@media (prefers-reduced-motion:no-preference){.btn:active,.tile:active .case{transform:scale(.98)}}
+/* окно Spotify: трек-лист как на обороте диска */
+.scrim:has(.picker){align-items:center;padding:16px}
+.sheet.picker{height:min(720px,100%);max-height:100%;border-radius:28px;border-bottom:1px solid var(--glass-edge);padding:22px 16px 16px;overflow:hidden}
+.picker h3,.picker .field{margin:0 6px;width:auto;flex:none}
+.picker .field{border-radius:999px;padding:12px 18px;border-color:var(--glass-lo);background:var(--glass-strong)}
+.picker #picks{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;gap:2px;display:block}
+.picker .btn{align-self:center;flex:none}
+.pick.hit{display:flex;align-items:center;gap:14px;padding:8px 10px;background:none;border:0;border-radius:14px;line-height:1.3}
+.pick.hit:hover,.pick.hit:focus-visible{background:var(--glass-strong)}
+.pick.hit:disabled{opacity:.5}
+.pick.hit img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hit .who{flex:1;min-width:0}
+.hit b,.hit small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hit b{font-weight:700;font-size:16px}
+.hit small{font-size:13px;color:var(--muted);margin-top:2px}
+.hit .plus{font-size:24px;line-height:1;color:var(--accent);padding:0 4px}
+</style>
+
+<div class="ambient" aria-hidden="true"></div>
+<div class="wrap" id="app">
+  <section id="v-list">
+    <div class="top">
+      <div>
+        <div class="eyebrow" id="count"></div>
+        <h1 data-i18n="app">Мои строчки</h1>
+      </div>
+      <div class="side"><button class="pill glass" id="gear" data-i18n="settings">Настройки</button><div class="sync" id="sync"></div></div>
+    </div>
+    <div class="sticky">
+      <div class="seg glass" role="tablist">
+        <button role="tab" id="tab-songs" aria-selected="true" data-i18n="tabDiscs">Диски</button>
+        <button role="tab" id="tab-lines" aria-selected="false" data-i18n="tabLines">Строчки</button>
+      </div>
+      <input class="search glass" id="q" type="search" placeholder="Поиск" data-i18n-ph="search" data-i18n-aria="search" autocomplete="off" aria-label="Поиск">
+    </div>
+    <div id="p-songs"><div class="grid" id="songs"></div></div>
+    <div id="p-lines" hidden>
+      <div class="rand glass" id="rand" hidden>
+        <div class="lab" data-i18n="randomLine">Случайная строчка</div>
+        <div id="randbody"></div>
+        <div class="acts"><button class="act" id="rerand" data-i18n="another">Ещё одна</button></div>
+      </div>
+      <div class="chips"><button class="chip glass" id="favonly" aria-pressed="false" data-i18n="favorites">★ Избранные</button></div>
+      <div id="alllines"></div>
+    </div>
+  </section>
+
+  <section id="v-song" hidden>
+    <div class="bar">
+      <button class="pill glass" id="back" data-i18n="backDiscs">← Диски</button>
+      <button class="pill glass" id="editsong" data-i18n="edit">Изменить</button>
+    </div>
+    <div class="hero" id="hero"></div>
+    <h2 class="stitle" id="st"></h2>
+    <p class="sartist" id="sa"></p>
+    <div class="acts" id="ext"></div>
+    <div id="player"></div>
+    <form class="compose glass" id="addline">
+      <label for="nl" style="position:absolute;left:-9999px" data-i18n="newLine">Новая строчка</label>
+      <textarea class="field" id="nl" placeholder="Строчка, которая зацепила" data-i18n-ph="linePh" rows="3"></textarea>
+      <input class="field" id="nn" placeholder="Заметка: почему она важна (необязательно)" data-i18n-ph="notePh" autocomplete="off">
+      <button class="btn" type="submit" data-i18n="addLine">Добавить строчку</button>
+    </form>
+    <button class="btn ghost" id="pastebtn" type="button" data-i18n="pasteBtn">Вставить текст и отметить строчки</button>
+    <div id="lines"></div>
+  </section>
+
+  <button class="fab glass" id="fab" aria-label="Добавить песню" data-i18n-aria="addDisc">+</button>
+  <div id="layer"></div>
+</div>
+
+<script>
+(function(){
+  var LS='moi-strochki-v1';
+  var COVER_RE=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+  var songs=[], loaded=false, mode='local', col=null, chain=Promise.resolve();
+  var tab='songs', favOnly=false, randPick=null;
+
+  /* ---------- язык ---------- */
+  var SUP=['ru','en','uk','be','es','de','fr'];
+  var SL='moi-strochki-lang', TH='moi-strochki-theme';
+  function get(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
+  function set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+  function detect(){
+    var l=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+    l=String(l).toLowerCase().split('-')[0];
+    return SUP.indexOf(l)>=0?l:'en';
+  }
+  var lang,PR,syncKey='';
+  function setLang(v){
+    set(SL,v);lang=SUP.indexOf(v)>=0?v:detect();
+    document.documentElement.lang=lang;
+    try{PR=new Intl.PluralRules(lang)}catch(e){PR=null}
+  }
+  function setTheme(v){
+    set(TH,v);
+    if(v)document.documentElement.setAttribute('data-theme',v);else document.documentElement.removeAttribute('data-theme');
+  }
+  setLang(get(SL));if(get(TH))setTheme(get(TH));
+  function setSync(k){syncKey=k;$('#sync').textContent=k?t(k):''}
+  var I18N={
+    ru:{
+      app:"Мои строчки",tabDiscs:"Диски",tabLines:"Строчки",search:"Поиск",randomLine:"Случайная строчка",another:"Ещё одна",favorites:"★ Избранные",backDiscs:"← Диски",edit:"Изменить",newLine:"Новая строчка",linePh:"Строчка, которая зацепила",notePh:"Заметка: почему она важна (необязательно)",addLine:"Добавить строчку",pasteBtn:"Вставить текст и отметить строчки",addDisc:"Добавить песню",
+      syncSlow:"Данные пока не загрузились",syncAccount:"Хранится в твоём аккаунте",syncLocal:"Хранится только в этом браузере",loading:"Загружаю…",memFull:"Память браузера заполнена",saveFail:"Не удалось сохранить. Проверь интернет.",delFail:"Не удалось удалить.",copied:"Скопировано",copyFail:"Не удалось скопировать. Выдели текст вручную.",imgFail:"Не удалось открыть картинку",needTitle:"Впиши название",lineEmpty:"Строчка не может быть пустой",needLine:"Впиши строчку",needText:"Сначала вставь текст",needPick:"Отметь хотя бы одну строчку",added:"Добавлено: ",
+      copy:"Копировать",favorite:"Избранное",nothingFound:"Ничего не найдено",tryOther:"Попробуй другое слово.",shelfEmpty:"Полка пока пустая",shelfEmptyHint:"Нажми «+» и добавь первый диск, потом выпиши из него строчки.",noFav:"Нет избранных",noLines:"Строчек пока нет",favHint:"Отмечай звёздочкой строчки, к которым хочется возвращаться.",noLinesHint:"Открой диск и добавь первую строчку.",notFound:"Диск не найден",noArtist:"Исполнитель не указан",openSpotify:"Открыть в Spotify",lyricsGenius:"Текст на Genius",songNoLines:"Здесь пока нет строчек",songNoLinesHint:"Впиши первую в поле выше.",collection:"Коллекция",
+      coverTitle:"Картинка на диске",pickImg:"Выбрать картинку",remove:"Убрать",save:"Сохранить",cancel:"Отмена",del:"Удалить",delConfirm:"Нажми ещё раз, чтобы удалить",newDisc:"Новый диск",fTitle:"Название",phTitle:"Как называется песня",fArtist:"Исполнитель",phArtist:"Кто поёт",editDisc:"Изменить диск",editLineTitle:"Изменить строчку",fLine:"Строчка",fNote:"Заметка",
+      pastePh:"Вставь сюда текст, скопированный из Spotify или Genius",parse:"Разобрать на строчки",addMarked:"Добавить отмеченные",pasteTitle:"Добавить строчки из текста",fText:"Текст",pasteHint:"Нажми на строчки, которые хочешь оставить. Соседние отмеченные объединятся в одну цитату.",
+      plural:{line:{one:"строчка",few:"строчки",many:"строчек",other:"строчки"},disc:{one:"диск",few:"диска",many:"дисков",other:"диска"}}
+    },
+    en:{
+      app:"My Lines",tabDiscs:"Discs",tabLines:"Lines",search:"Search",randomLine:"Random line",another:"Another",favorites:"★ Favorites",backDiscs:"← Discs",edit:"Edit",newLine:"New line",linePh:"A line that hit you",notePh:"Note: why it matters (optional)",addLine:"Add line",pasteBtn:"Paste lyrics and pick lines",addDisc:"Add song",
+      syncSlow:"Data hasn’t loaded yet",syncAccount:"Saved to your account",syncLocal:"Stored in this browser only",loading:"Loading…",memFull:"Browser storage is full",saveFail:"Couldn’t save. Check your connection.",delFail:"Couldn’t delete.",copied:"Copied",copyFail:"Couldn’t copy. Select the text manually.",imgFail:"Couldn’t open the image",needTitle:"Enter a title",lineEmpty:"The line can’t be empty",needLine:"Enter a line",needText:"Paste the text first",needPick:"Pick at least one line",added:"Added: ",
+      copy:"Copy",favorite:"Favorite",nothingFound:"Nothing found",tryOther:"Try another word.",shelfEmpty:"The shelf is empty",shelfEmptyHint:"Tap “+” to add your first disc, then collect lines from it.",noFav:"No favorites",noLines:"No lines yet",favHint:"Star the lines you want to come back to.",noLinesHint:"Open a disc and add your first line.",notFound:"Disc not found",noArtist:"No artist",openSpotify:"Open in Spotify",lyricsGenius:"Lyrics on Genius",songNoLines:"No lines here yet",songNoLinesHint:"Add the first one in the field above.",collection:"Collection",
+      coverTitle:"Picture on the disc",pickImg:"Choose image",remove:"Remove",save:"Save",cancel:"Cancel",del:"Delete",delConfirm:"Tap again to delete",newDisc:"New disc",fTitle:"Title",phTitle:"Song title",fArtist:"Artist",phArtist:"Who sings it",editDisc:"Edit disc",editLineTitle:"Edit line",fLine:"Line",fNote:"Note",
+      pastePh:"Paste lyrics copied from Spotify or Genius here",parse:"Split into lines",addMarked:"Add selected",pasteTitle:"Add lines from text",fText:"Text",pasteHint:"Tap the lines you want to keep. Adjacent selected lines merge into one quote.",
+      plural:{line:{one:"line",other:"lines"},disc:{one:"disc",other:"discs"}}
+    },
+    uk:{
+      app:"Мої рядки",tabDiscs:"Диски",tabLines:"Рядки",search:"Пошук",randomLine:"Випадковий рядок",another:"Ще один",favorites:"★ Обрані",backDiscs:"← Диски",edit:"Змінити",newLine:"Новий рядок",linePh:"Рядок, який зачепив",notePh:"Нотатка: чому він важливий (необов’язково)",addLine:"Додати рядок",pasteBtn:"Вставити текст і позначити рядки",addDisc:"Додати пісню",
+      syncSlow:"Дані ще не завантажились",syncAccount:"Зберігається у твоєму акаунті",syncLocal:"Зберігається лише в цьому браузері",loading:"Завантажую…",memFull:"Пам’ять браузера заповнена",saveFail:"Не вдалося зберегти. Перевір інтернет.",delFail:"Не вдалося видалити.",copied:"Скопійовано",copyFail:"Не вдалося скопіювати. Виділи текст вручну.",imgFail:"Не вдалося відкрити картинку",needTitle:"Впиши назву",lineEmpty:"Рядок не може бути порожнім",needLine:"Впиши рядок",needText:"Спочатку встав текст",needPick:"Познач хоча б один рядок",added:"Додано: ",
+      copy:"Копіювати",favorite:"Обране",nothingFound:"Нічого не знайдено",tryOther:"Спробуй інше слово.",shelfEmpty:"Полиця поки порожня",shelfEmptyHint:"Натисни «+», додай перший диск і випиши з нього рядки.",noFav:"Немає обраних",noLines:"Рядків поки немає",favHint:"Познач зірочкою рядки, до яких хочеться повертатися.",noLinesHint:"Відкрий диск і додай перший рядок.",notFound:"Диск не знайдено",noArtist:"Виконавця не вказано",openSpotify:"Відкрити в Spotify",lyricsGenius:"Текст на Genius",songNoLines:"Тут поки немає рядків",songNoLinesHint:"Впиши перший у полі вище.",collection:"Колекція",
+      coverTitle:"Картинка на диску",pickImg:"Вибрати картинку",remove:"Прибрати",save:"Зберегти",cancel:"Скасувати",del:"Видалити",delConfirm:"Натисни ще раз, щоб видалити",newDisc:"Новий диск",fTitle:"Назва",phTitle:"Як називається пісня",fArtist:"Виконавець",phArtist:"Хто співає",editDisc:"Змінити диск",editLineTitle:"Змінити рядок",fLine:"Рядок",fNote:"Нотатка",
+      pastePh:"Встав сюди текст, скопійований зі Spotify або Genius",parse:"Розібрати на рядки",addMarked:"Додати позначені",pasteTitle:"Додати рядки з тексту",fText:"Текст",pasteHint:"Натисни на рядки, які хочеш залишити. Сусідні позначені рядки об’єднаються в одну цитату.",
+      plural:{line:{one:"рядок",few:"рядки",many:"рядків",other:"рядка"},disc:{one:"диск",few:"диски",many:"дисків",other:"диска"}}
+    },
+    be:{
+      app:"Мае радкі",tabDiscs:"Дыскі",tabLines:"Радкі",search:"Пошук",randomLine:"Выпадковы радок",another:"Яшчэ адзін",favorites:"★ Абранае",backDiscs:"← Дыскі",edit:"Змяніць",newLine:"Новы радок",linePh:"Радок, які зачапіў",notePh:"Нататка: чаму ён важны (неабавязкова)",addLine:"Дадаць радок",pasteBtn:"Уставіць тэкст і адзначыць радкі",addDisc:"Дадаць песню",
+      syncSlow:"Даныя яшчэ не загрузіліся",syncAccount:"Захоўваецца ў тваім акаўнце",syncLocal:"Захоўваецца толькі ў гэтым браўзеры",loading:"Загружаю…",memFull:"Памяць браўзера запоўнена",saveFail:"Не ўдалося захаваць. Правер інтэрнэт.",delFail:"Не ўдалося выдаліць.",copied:"Скапіявана",copyFail:"Не ўдалося скапіяваць. Вылучы тэкст уручную.",imgFail:"Не ўдалося адкрыць малюнак",needTitle:"Упішы назву",lineEmpty:"Радок не можа быць пустым",needLine:"Упішы радок",needText:"Спачатку ўстаў тэкст",needPick:"Адзнач хоць бы адзін радок",added:"Дададзена: ",
+      copy:"Капіяваць",favorite:"Абранае",nothingFound:"Нічога не знойдзена",tryOther:"Паспрабуй іншае слова.",shelfEmpty:"Паліца пакуль пустая",shelfEmptyHint:"Націсні «+», дадай першы дыск і выпішы з яго радкі.",noFav:"Няма абраных",noLines:"Радкоў пакуль няма",favHint:"Адзначай зорачкай радкі, да якіх хочацца вяртацца.",noLinesHint:"Адкрый дыск і дадай першы радок.",notFound:"Дыск не знойдзены",noArtist:"Выканаўца не пазначаны",openSpotify:"Адкрыць у Spotify",lyricsGenius:"Тэкст на Genius",songNoLines:"Тут пакуль няма радкоў",songNoLinesHint:"Упішы першы ў полі вышэй.",collection:"Калекцыя",
+      coverTitle:"Малюнак на дыску",pickImg:"Выбраць малюнак",remove:"Прыбраць",save:"Захаваць",cancel:"Скасаваць",del:"Выдаліць",delConfirm:"Націсні яшчэ раз, каб выдаліць",newDisc:"Новы дыск",fTitle:"Назва",phTitle:"Як завецца песня",fArtist:"Выканаўца",phArtist:"Хто спявае",editDisc:"Змяніць дыск",editLineTitle:"Змяніць радок",fLine:"Радок",fNote:"Нататка",
+      pastePh:"Устаў сюды тэкст, скапіяваны са Spotify або Genius",parse:"Разабраць на радкі",addMarked:"Дадаць адзначаныя",pasteTitle:"Дадаць радкі з тэксту",fText:"Тэкст",pasteHint:"Націсні на радкі, якія хочаш пакінуць. Суседнія адзначаныя радкі аб’яднаюцца ў адну цытату.",
+      plural:{line:{one:"радок",few:"радкі",many:"радкоў",other:"радка"},disc:{one:"дыск",few:"дыскі",many:"дыскаў",other:"дыска"}}
+    },
+    es:{
+      app:"Mis frases",tabDiscs:"Discos",tabLines:"Frases",search:"Buscar",randomLine:"Frase al azar",another:"Otra",favorites:"★ Favoritas",backDiscs:"← Discos",edit:"Editar",newLine:"Nueva frase",linePh:"Una frase que te marcó",notePh:"Nota: por qué importa (opcional)",addLine:"Añadir frase",pasteBtn:"Pegar letra y elegir frases",addDisc:"Añadir canción",
+      syncSlow:"Los datos aún no han cargado",syncAccount:"Guardado en tu cuenta",syncLocal:"Guardado solo en este navegador",loading:"Cargando…",memFull:"El almacenamiento del navegador está lleno",saveFail:"No se pudo guardar. Revisa tu conexión.",delFail:"No se pudo eliminar.",copied:"Copiado",copyFail:"No se pudo copiar. Selecciona el texto a mano.",imgFail:"No se pudo abrir la imagen",needTitle:"Escribe un título",lineEmpty:"La frase no puede estar vacía",needLine:"Escribe una frase",needText:"Primero pega el texto",needPick:"Elige al menos una frase",added:"Añadidas: ",
+      copy:"Copiar",favorite:"Favorita",nothingFound:"No se encontró nada",tryOther:"Prueba con otra palabra.",shelfEmpty:"La estantería está vacía",shelfEmptyHint:"Toca «+» para añadir tu primer disco y guardar sus frases.",noFav:"Sin favoritas",noLines:"Aún no hay frases",favHint:"Marca con una estrella las frases a las que quieras volver.",noLinesHint:"Abre un disco y añade tu primera frase.",notFound:"Disco no encontrado",noArtist:"Sin artista",openSpotify:"Abrir en Spotify",lyricsGenius:"Letra en Genius",songNoLines:"Aún no hay frases aquí",songNoLinesHint:"Escribe la primera en el campo de arriba.",collection:"Colección",
+      coverTitle:"Imagen del disco",pickImg:"Elegir imagen",remove:"Quitar",save:"Guardar",cancel:"Cancelar",del:"Eliminar",delConfirm:"Toca otra vez para eliminar",newDisc:"Disco nuevo",fTitle:"Título",phTitle:"Título de la canción",fArtist:"Artista",phArtist:"Quién la canta",editDisc:"Editar disco",editLineTitle:"Editar frase",fLine:"Frase",fNote:"Nota",
+      pastePh:"Pega aquí la letra copiada de Spotify o Genius",parse:"Dividir en frases",addMarked:"Añadir las elegidas",pasteTitle:"Añadir frases desde un texto",fText:"Texto",pasteHint:"Toca las frases que quieras conservar. Las frases elegidas consecutivas se unen en una sola cita.",
+      plural:{line:{one:"frase",other:"frases"},disc:{one:"disco",other:"discos"}}
+    },
+    de:{
+      app:"Meine Zeilen",tabDiscs:"Discs",tabLines:"Zeilen",search:"Suchen",randomLine:"Zufällige Zeile",another:"Noch eine",favorites:"★ Favoriten",backDiscs:"← Discs",edit:"Bearbeiten",newLine:"Neue Zeile",linePh:"Eine Zeile, die dich getroffen hat",notePh:"Notiz: warum sie wichtig ist (optional)",addLine:"Zeile hinzufügen",pasteBtn:"Text einfügen und Zeilen auswählen",addDisc:"Song hinzufügen",
+      syncSlow:"Daten sind noch nicht geladen",syncAccount:"In deinem Konto gespeichert",syncLocal:"Nur in diesem Browser gespeichert",loading:"Lädt…",memFull:"Browser-Speicher ist voll",saveFail:"Speichern fehlgeschlagen. Prüfe deine Verbindung.",delFail:"Löschen fehlgeschlagen.",copied:"Kopiert",copyFail:"Kopieren fehlgeschlagen. Markiere den Text von Hand.",imgFail:"Bild konnte nicht geöffnet werden",needTitle:"Titel eingeben",lineEmpty:"Die Zeile darf nicht leer sein",needLine:"Zeile eingeben",needText:"Füge zuerst den Text ein",needPick:"Wähle mindestens eine Zeile",added:"Hinzugefügt: ",
+      copy:"Kopieren",favorite:"Favorit",nothingFound:"Nichts gefunden",tryOther:"Versuch ein anderes Wort.",shelfEmpty:"Das Regal ist leer",shelfEmptyHint:"Tippe auf „+“, füge deine erste Disc hinzu und sammle Zeilen daraus.",noFav:"Keine Favoriten",noLines:"Noch keine Zeilen",favHint:"Markiere Zeilen mit einem Stern, zu denen du zurückkehren willst.",noLinesHint:"Öffne eine Disc und füge deine erste Zeile hinzu.",notFound:"Disc nicht gefunden",noArtist:"Kein Künstler angegeben",openSpotify:"In Spotify öffnen",lyricsGenius:"Text auf Genius",songNoLines:"Hier gibt es noch keine Zeilen",songNoLinesHint:"Schreib die erste ins Feld oben.",collection:"Sammlung",
+      coverTitle:"Bild auf der Disc",pickImg:"Bild wählen",remove:"Entfernen",save:"Speichern",cancel:"Abbrechen",del:"Löschen",delConfirm:"Noch einmal tippen zum Löschen",newDisc:"Neue Disc",fTitle:"Titel",phTitle:"Songtitel",fArtist:"Künstler",phArtist:"Wer singt",editDisc:"Disc bearbeiten",editLineTitle:"Zeile bearbeiten",fLine:"Zeile",fNote:"Notiz",
+      pastePh:"Füge hier den aus Spotify oder Genius kopierten Text ein",parse:"In Zeilen aufteilen",addMarked:"Auswahl hinzufügen",pasteTitle:"Zeilen aus Text hinzufügen",fText:"Text",pasteHint:"Tippe auf die Zeilen, die du behalten willst. Benachbarte ausgewählte Zeilen werden zu einem Zitat.",
+      plural:{line:{one:"Zeile",other:"Zeilen"},disc:{one:"Disc",other:"Discs"}}
+    },
+    fr:{
+      app:"Mes lignes",tabDiscs:"Disques",tabLines:"Lignes",search:"Rechercher",randomLine:"Ligne au hasard",another:"Une autre",favorites:"★ Favoris",backDiscs:"← Disques",edit:"Modifier",newLine:"Nouvelle ligne",linePh:"Une ligne qui t’a marqué",notePh:"Note : pourquoi elle compte (facultatif)",addLine:"Ajouter la ligne",pasteBtn:"Coller les paroles et choisir des lignes",addDisc:"Ajouter une chanson",
+      syncSlow:"Les données ne sont pas encore chargées",syncAccount:"Enregistré dans ton compte",syncLocal:"Enregistré uniquement dans ce navigateur",loading:"Chargement…",memFull:"Le stockage du navigateur est plein",saveFail:"Échec de l’enregistrement. Vérifie ta connexion.",delFail:"Échec de la suppression.",copied:"Copié",copyFail:"Échec de la copie. Sélectionne le texte à la main.",imgFail:"Impossible d’ouvrir l’image",needTitle:"Saisis un titre",lineEmpty:"La ligne ne peut pas être vide",needLine:"Saisis une ligne",needText:"Colle d’abord le texte",needPick:"Choisis au moins une ligne",added:"Ajoutées : ",
+      copy:"Copier",favorite:"Favori",nothingFound:"Rien trouvé",tryOther:"Essaie un autre mot.",shelfEmpty:"L’étagère est vide",shelfEmptyHint:"Touche « + » pour ajouter ton premier disque et en garder des lignes.",noFav:"Aucun favori",noLines:"Pas encore de lignes",favHint:"Mets une étoile aux lignes que tu veux retrouver.",noLinesHint:"Ouvre un disque et ajoute ta première ligne.",notFound:"Disque introuvable",noArtist:"Artiste non précisé",openSpotify:"Ouvrir dans Spotify",lyricsGenius:"Paroles sur Genius",songNoLines:"Pas encore de lignes ici",songNoLinesHint:"Saisis la première dans le champ ci-dessus.",collection:"Collection",
+      coverTitle:"Image du disque",pickImg:"Choisir une image",remove:"Retirer",save:"Enregistrer",cancel:"Annuler",del:"Supprimer",delConfirm:"Touche encore pour supprimer",newDisc:"Nouveau disque",fTitle:"Titre",phTitle:"Titre de la chanson",fArtist:"Artiste",phArtist:"Qui la chante",editDisc:"Modifier le disque",editLineTitle:"Modifier la ligne",fLine:"Ligne",fNote:"Note",
+      pastePh:"Colle ici le texte copié depuis Spotify ou Genius",parse:"Découper en lignes",addMarked:"Ajouter la sélection",pasteTitle:"Ajouter des lignes depuis un texte",fText:"Texte",pasteHint:"Touche les lignes à garder. Les lignes choisies côte à côte forment une seule citation.",
+      plural:{line:{one:"ligne",other:"lignes"},disc:{one:"disque",other:"disques"}}
+    }
+  };
+  function t(k){
+    var d=I18N[lang]||I18N.en;
+    return d[k]!=null?d[k]:(I18N.en[k]!=null?I18N.en[k]:k);
+  }
+  function pl(k,n){
+    var d=(I18N[lang]||I18N.en).plural[k], cat=PR?PR.select(n):'other';
+    return n+' '+(d[cat]||d.other);
+  }
+  function applyStatic(){
+    document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'))});
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(e){e.placeholder=t(e.getAttribute('data-i18n-ph'))});
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(e){e.setAttribute('aria-label',t(e.getAttribute('data-i18n-aria')))});
+  }
+
+  var $=function(s){return document.querySelector(s)};
+  function h(tag,props){
+    var e=document.createElement(tag), p=props||{};
+    Object.keys(p).forEach(function(k){
+      var v=p[k];
+      if(k==='class')e.className=v;
+      else if(k.indexOf('on')===0)e.addEventListener(k.slice(2),v);
+      else if(v===true)e.setAttribute(k,'');
+      else if(v!==false&&v!=null)e.setAttribute(k,v);
+    });
+    for(var i=2;i<arguments.length;i++){
+      var c=arguments[i];
+      if(c==null)continue;
+      if(Array.isArray(c))c.forEach(function(x){if(x!=null)e.append(x)});else e.append(c);
+    }
+    return e;
+  }
+  function plural(n,a,b,c){var m=n%10,k=n%100;return n+' '+((k>10&&k<20)?c:(m===1?a:(m>1&&m<5?b:c)))}
+  function rid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+  function toast(t){
+    var old=$('.toast');if(old)old.remove();
+    var el=h('div',{class:'toast',role:'status'},t);document.body.append(el);
+    setTimeout(function(){el.remove()},2200);
+  }
+
+  /* ---------- диск и кейс ---------- */
+  function discNode(song,cls){
+    var d=h('div',{class:'disc '+(cls||'')});
+    var face=h('i',{class:'face'});
+    var c=song&&song.cover;
+    if(c&&COVER_RE.test(c))face.style.backgroundImage='url("'+c+'")';
+    else face.classList.add('nocov');
+    d.append(face,h('i',{class:'sheen'}),h('i',{class:'hub'}));
+    return d;
+  }
+  var CX=57.5, CY=50;
+  var SPOKES=(function(){
+    var d='';
+    for(var i=0;i<8;i++){
+      var a=i*Math.PI/4+Math.PI/8;
+      d+='M'+(CX+4.4*Math.cos(a)).toFixed(2)+' '+(CY+4.4*Math.sin(a)).toFixed(2)+'L'+(CX+7.6*Math.cos(a)).toFixed(2)+' '+(CY+7.6*Math.sin(a)).toFixed(2);
+    }
+    return d;
+  })();
+  var SVG_BACK='<svg class="cs" viewBox="0 0 100 100" aria-hidden="true">'
+    +'<rect class="kf" x="3" y="6" width="14.5" height="88" rx="2"/>'
+    +'<rect class="k" x="3" y="6" width="94" height="88" rx="2.2"/>'
+    +'<rect class="kh" x="3.7" y="6.7" width="92.6" height="86.6" rx="1.8"/>'
+    +'<rect class="k" x="5.5" y="8.5" width="89" height="83" rx="1.4"/>'
+    +'<path class="k" d="M17.5 6V94M19.8 8.5V91.5"/>'
+    +'<path class="k" d="M5.5 12h8.2l2.2 2v7.5l-2.2 2H5.5"/>'
+    +'<rect class="k" x="7" y="14" width="6" height="6.5" rx=".6"/>'
+    +'<path class="k" d="M5.5 26h12M5.5 29h12"/>'
+    +'<rect class="k" x="5.5" y="40" width="12" height="20" rx=".8"/>'
+    +'<rect class="k" x="8" y="42.5" width="7" height="15" rx=".6"/>'
+    +'<rect class="kw" x="10.6" y="46" width="2.4" height="8"/>'
+    +'<path class="k" d="M5.5 88h8.2l2.2-2v-7.5l-2.2-2H5.5"/>'
+    +'<rect class="k" x="7" y="79.5" width="6" height="6.5" rx=".6"/>'
+    +'<path class="k" d="M5.5 74h12M5.5 71h12"/>'
+    +'<rect class="k" x="21.5" y="10.5" width="71.5" height="79" rx="1.2"/>'
+    +'<path class="kh" d="M22.3 11.3h69.9"/>'
+    +'<circle class="k" cx="91.2" cy="11.6" r="2.4"/><circle class="k" cx="91.2" cy="11.6" r="1.2"/>'
+    +'<circle class="k" cx="91.2" cy="88.4" r="2.4"/><circle class="k" cx="91.2" cy="88.4" r="1.2"/>'
+    +'<rect class="k" x="40" y="89.5" width="5" height="3" rx=".5"/><rect class="k" x="62" y="89.5" width="5" height="3" rx=".5"/>'
+    +'<path class="k" d="M21.5 70c4 0 6 2 6 6v8"/>'
+    +'<circle class="hc" cx="'+CX+'" cy="'+CY+'" r="9.6"/>'
+    +'<circle class="k" cx="'+CX+'" cy="'+CY+'" r="9.6"/><circle class="k" cx="'+CX+'" cy="'+CY+'" r="7.6"/>'
+    +'<circle class="k" cx="'+CX+'" cy="'+CY+'" r="4.4"/><circle class="k" cx="'+CX+'" cy="'+CY+'" r="1.6"/>'
+    +'<path class="k" d="'+SPOKES+'"/>'
+    +'</svg>';
+  var SVG_FRONT='<svg class="cs" viewBox="0 0 100 100" aria-hidden="true">'
+    +'<polygon class="gl" points="3.6,6.6 34,6.6 15,93.4 3.6,93.4"/>'
+    +'<polygon class="gl" style="opacity:.55" points="78,6.6 85,6.6 67,93.4 60,93.4"/>'
+    +'<path class="kh" d="M5 7.4H95M3.8 8V92"/>'
+    +'<circle class="sp" cx="91.2" cy="10.9" r=".7"/><circle class="sp" cx="91.2" cy="87.7" r=".7"/><circle class="sp" cx="11" cy="9.6" r=".9"/>'
+    +'</svg>';
+  function svgNode(markup){var w=document.createElement('div');w.innerHTML=markup;return w.firstChild}
+  function caseNode(song,spin){
+    return h('div',{class:'case'+(spin?' spin':'')},h('i',{class:'plate'}),svgNode(SVG_BACK),discNode(song,'in'),svgNode(SVG_FRONT));
+  }
+  function readCover(file){
+    return new Promise(function(res,rej){
+      var fr=new FileReader();
+      fr.onerror=rej;
+      fr.onload=function(){
+        var img=new Image();
+        img.onerror=rej;
+        img.onload=function(){
+          var n=360,c=document.createElement('canvas');c.width=c.height=n;
+          var s=Math.min(img.width,img.height),sx=(img.width-s)/2,sy=(img.height-s)/2;
+          c.getContext('2d').drawImage(img,sx,sy,s,s,0,0,n,n);
+          res(c.toDataURL('image/jpeg',.78));
+        };
+        img.src=fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- хранение ---------- */
+  function lsRead(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}}
+  function lsWrite(){try{localStorage.setItem(LS,JSON.stringify(songs))}catch(e){toast(t('memFull'))}}
+  function clean(s){return {title:s.title,artist:s.artist||'',cover:s.cover||'',spid:s.spid||'',lines:s.lines||[],createdAt:s.createdAt||Date.now(),updatedAt:s.updatedAt||Date.now()}}
+
+  function save(song){
+    song.updatedAt=Date.now();
+    var i=songs.findIndex(function(x){return x.id===song.id});
+    if(i<0)songs.push(song);else songs[i]=song;
+    if(mode==='db'&&col){
+      chain=chain.then(function(){return col.doc(song.id).set(clean(song))}).catch(function(){toast(t('saveFail'))});
+    }else lsWrite();
+    render();
+  }
+  function removeSong(id){
+    songs=songs.filter(function(x){return x.id!==id});
+    if(mode==='db'&&col){
+      chain=chain.then(function(){return col.doc(id).delete()}).catch(function(){toast(t('delFail'))});
+    }else lsWrite();
+  }
+
+  async function boot(){
+    var api=window.claude, db=null, uid=null;
+    try{
+      var u=api&&await api.use('user'); uid=u?await u.id():null;
+      db=api&&await api.use('db');
+    }catch(e){}
+    if(db&&uid){
+      mode='db'; col=db.collection('data/users/'+uid);
+      var timer=setTimeout(function(){if(!loaded){setSync('syncSlow')}},10000);
+      col.onSnapshot(function(snap){
+        songs=snap.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o});
+        if(!snap.metadata.fromCache){loaded=true;clearTimeout(timer)}else if(snap.docs.length)loaded=true;
+        setSync((snap.metadata.fromCache&&!loaded)?'loading':'syncAccount');
+        render();
+      },function(){
+        clearTimeout(timer);mode='local';col=null;songs=lsRead();loaded=true;
+        setSync('syncLocal');render();
+      });
+      setSync('loading');
+    }else{
+      mode='local';songs=lsRead();loaded=true;
+      setSync('syncLocal');
+    }
+    render();
+  }
+
+  /* ---------- вспомогательное ---------- */
+  function byId(id){return songs.find(function(s){return s.id===id})}
+  function currentId(){var m=/^#song-(.+)$/.exec(location.hash);return m?m[1]:null}
+  function sortedSongs(){return songs.slice().sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0)})}
+  function matches(text,q){return !q||String(text||'').toLowerCase().indexOf(q)>=0}
+  function copyText(t){
+    function fallback(){toast(t('copyFail'))}
+    try{navigator.clipboard.writeText(t).then(function(){toast(t('copied'))},fallback)}catch(e){fallback()}
+  }
+  function allLines(){
+    var out=[];
+    songs.forEach(function(s){(s.lines||[]).forEach(function(l){out.push({song:s,line:l})})});
+    return out;
+  }
+
+  /* ---------- отрисовка ---------- */
+  function lineNode(song,line,showFrom){
+    var body=h('div',{class:'body'},
+      h('div',{class:'q'},h('span',{},line.text)),
+      line.note?h('div',{class:'note'},line.note):null,
+      showFrom?h('div',{class:'from'},discNode(song,'mini'),h('span',{},song.title+(song.artist?' — '+song.artist:''))):null,
+      h('div',{class:'acts'},
+        h('button',{class:'act',onclick:function(){copyText(line.text+'\n— '+song.title+(song.artist?', '+song.artist:''))}},t('copy')),
+        h('button',{class:'act',onclick:function(){editLine(song.id,line.id)}},t('edit'))
+      )
+    );
+    var star=h('button',{class:'star','aria-pressed':line.fav?'true':'false','aria-label':t('favorite'),onclick:function(){
+      var s=byId(song.id);if(!s)return;
+      s.lines=s.lines.map(function(l){if(l.id===line.id){var c=Object.assign({},l);c.fav=!l.fav;return c}return l});
+      save(s);
+    }},'★');
+    return h('div',{class:'line glass'},star,body);
+  }
+
+  function renderSongs(){
+    var box=$('#songs');box.textContent='';
+    var q=$('#q').value.trim().toLowerCase();
+    var list=sortedSongs().filter(function(s){
+      return matches(s.title,q)||matches(s.artist,q)||(s.lines||[]).some(function(l){return matches(l.text,q)||matches(l.note,q)});
+    });
+    if(!loaded){box.style.display='block';box.append(h('div',{class:'empty'},t('loading')));return}
+    if(!list.length){
+      box.style.display='block';
+      box.append(songs.length
+        ?h('div',{class:'empty'},h('b',{},t('nothingFound')),t('tryOther'))
+        :h('div',{class:'empty'},h('b',{},t('shelfEmpty')),t('shelfEmptyHint')));
+      return;
+    }
+    box.style.display='';
+    list.forEach(function(s){
+      box.append(h('button',{class:'tile',onclick:function(){location.hash='song-'+s.id}},
+        caseNode(s,false),
+        h('div',{class:'info'},
+          h('div',{class:'t'},s.title),
+          s.artist?h('div',{class:'a'},s.artist):null,
+          h('div',{class:'n'},pl('line',(s.lines||[]).length))
+        )
+      ));
+    });
+  }
+
+  function pickRandom(){
+    var pool=allLines();
+    randPick=pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
+    renderRand();
+  }
+  function renderRand(){
+    var box=$('#rand'),body=$('#randbody');body.textContent='';
+    if(!randPick){box.hidden=true;return}
+    var s=byId(randPick.song.id), l=s&&(s.lines||[]).find(function(x){return x.id===randPick.line.id});
+    if(!l){box.hidden=true;randPick=null;return}
+    box.hidden=false;
+    body.append(h('div',{class:'q'},h('span',{},l.text)),h('div',{class:'from'},discNode(s,'mini'),h('span',{},s.title+(s.artist?' — '+s.artist:''))));
+  }
+
+  function renderAll(){
+    var box=$('#alllines');box.textContent='';
+    var q=$('#q').value.trim().toLowerCase();
+    var items=allLines().filter(function(it){
+      if(favOnly&&!it.line.fav)return false;
+      return matches(it.line.text,q)||matches(it.line.note,q)||matches(it.song.title,q)||matches(it.song.artist,q);
+    });
+    if(!loaded){box.append(h('div',{class:'empty'},t('loading')));return}
+    if(!items.length){
+      box.append(h('div',{class:'empty'},h('b',{},favOnly?t('noFav'):t('noLines')),
+        favOnly?t('favHint'):t('noLinesHint')));
+      return;
+    }
+    items.forEach(function(it){box.append(lineNode(it.song,it.line,true))});
+  }
+
+  function renderSong(){
+    var s=byId(currentId());
+    var hero=$('#hero');hero.textContent='';
+    if(!s){
+      $('#st').textContent=loaded?t('notFound'):t('loading');$('#sa').textContent='';
+      $('#lines').textContent='';$('#ext').textContent='';
+      $('#addline').hidden=true;$('#editsong').hidden=true;$('#pastebtn').hidden=true;return;
+    }
+    $('#addline').hidden=false;$('#editsong').hidden=false;$('#pastebtn').hidden=false;
+    hero.append(caseNode(s,true));
+    $('#st').textContent=s.title;$('#sa').textContent=s.artist||t('noArtist');
+    var ext=$('#ext');ext.textContent='';
+    var qq=encodeURIComponent(s.title+(s.artist?' '+s.artist:''));
+    ext.append(
+      h('a',{class:'act',href:'https://open.spotify.com/search/'+qq,target:'_blank',rel:'noopener'},t('openSpotify')),
+      h('a',{class:'act',href:'https://genius.com/search?q='+qq,target:'_blank',rel:'noopener'},t('lyricsGenius'))
+    );
+    var box=$('#lines');box.textContent='';
+    var ls=s.lines||[];
+    if(!ls.length){box.append(h('div',{class:'empty'},h('b',{},t('songNoLines')),t('songNoLinesHint')));return}
+    ls.slice().reverse().forEach(function(l){box.append(lineNode(s,l,false))});
+  }
+
+  var looked={};
+  function renderPlayer(){
+    var box=$('#player'), s=byId(currentId());if(!s)return;
+    var id=/^[A-Za-z0-9]{22}$/.test(s.spid||'')?s.spid:'';
+    if(box.getAttribute('data-id')!==id){
+      box.setAttribute('data-id',id);box.textContent='';
+      if(id)box.append(h('iframe',{src:'https://open.spotify.com/embed/track/'+id,title:'Spotify',width:'100%',height:'80',allow:'autoplay; encrypted-media; fullscreen',style:'border:0;border-radius:12px;margin-bottom:18px'}));
+    }
+    var key=s.id+'|'+s.title+'|'+s.artist;
+    if(!id&&tok()&&!looked[key]){
+      looked[key]=1;
+      spApi('search?type=track&limit=1&q='+encodeURIComponent(s.title+' '+s.artist)).then(function(j){
+        var tr=j.tracks.items[0], cur=byId(s.id);
+        if(tr&&cur&&cur.title+'|'+cur.artist===s.title+'|'+s.artist){cur.spid=tr.id;save(cur)}
+      },function(){delete looked[key]});
+    }
+  }
+  function showView(){
+    var inSong=!!currentId();
+    $('#v-list').hidden=inSong;$('#v-song').hidden=!inSong;
+    $('#fab').hidden=inSong;
+    if(inSong)window.scrollTo(0,0);
+  }
+
+  function render(){
+    showView();
+    $('#count').textContent=loaded?t('collection')+' · '+pl('disc',songs.length):t('collection');
+    renderSongs();
+    if(tab==='lines'){renderAll();if(!randPick)pickRandom();else renderRand()}
+    if(currentId()){renderSong();renderPlayer()}
+  }
+
+  /* ---------- шторка ---------- */
+  function closeSheet(){$('#layer').textContent=''}
+  function openSheet(cfg){
+    var inputs={}, coverVal=cfg.cover?(cfg.cover.value||''):null;
+    var form=h('form',{class:'sheet'},h('h3',{},cfg.title));
+    if(cfg.cover){
+      var pv=h('div',{});
+      var file=h('input',{type:'file',accept:'image/*',hidden:true});
+      var paint=function(){pv.textContent='';pv.append(discNode({cover:coverVal},'big'))};
+      paint();
+      file.addEventListener('change',function(){
+        var f=file.files&&file.files[0];if(!f)return;
+        readCover(f).then(function(d){coverVal=d;paint()},function(){toast(t('imgFail'))});
+      });
+      form.append(h('div',{class:'cov'},pv,
+        h('div',{class:'covbtns'},
+          h('div',{class:'warn'},t('coverTitle')),
+          h('button',{class:'btn ghost',type:'button',onclick:function(){file.click()}},t('pickImg')),
+          h('button',{class:'btn ghost',type:'button',onclick:function(){coverVal='';paint()}},t('remove'))
+        ),file));
+    }
+    cfg.fields.forEach(function(f){
+      var el=f.multi?h('textarea',{class:'field',id:'sf-'+f.id,rows:4}):h('input',{class:'field',id:'sf-'+f.id,autocomplete:'off'});
+      el.value=f.value||'';if(f.ph)el.placeholder=f.ph;
+      inputs[f.id]=el;
+      form.append(h('label',{for:'sf-'+f.id},f.label,el));
+    });
+    var row=h('div',{class:'row'},h('button',{class:'btn',type:'submit'},t('save')),h('button',{class:'btn ghost',type:'button',onclick:closeSheet},t('cancel')));
+    if(cfg.onDelete){
+      var armed=false;
+      var del=h('button',{class:'btn danger',type:'button'},t('del'));
+      del.addEventListener('click',function(){
+        if(!armed){armed=true;del.textContent=t('delConfirm');return}
+        closeSheet();cfg.onDelete();
+      });
+      row.append(del);
+    }
+    form.append(row);
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var vals={};Object.keys(inputs).forEach(function(k){vals[k]=inputs[k].value.trim()});
+      if(coverVal!==null)vals.cover=coverVal;
+      if(cfg.onSave(vals)!==false)closeSheet();
+    });
+    var scrim=h('div',{class:'scrim',onclick:function(e){if(e.target===scrim)closeSheet()}},form);
+    $('#layer').textContent='';$('#layer').append(scrim);
+    var first=form.querySelector('.field');if(first)first.focus();
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+
+  function newSong(){
+    openSheet({title:t('newDisc'),cover:{value:''},fields:[
+      {id:'title',label:t('fTitle'),ph:t('phTitle')},
+      {id:'artist',label:t('fArtist'),ph:t('phArtist')}
+    ],onSave:function(v){
+      if(!v.title){toast(t('needTitle'));return false}
+      var s={id:rid('s'),title:v.title,artist:v.artist,cover:v.cover||'',lines:[],createdAt:Date.now(),updatedAt:Date.now()};
+      save(s);location.hash='song-'+s.id;
+    }});
+  }
+  function editSong(){
+    var s=byId(currentId());if(!s)return;
+    openSheet({title:t('editDisc'),cover:{value:s.cover||''},fields:[
+      {id:'title',label:t('fTitle'),value:s.title},{id:'artist',label:t('fArtist'),value:s.artist}
+    ],onSave:function(v){
+      if(!v.title){toast(t('needTitle'));return false}
+      if(s.title!==v.title||s.artist!==v.artist)s.spid='';s.title=v.title;s.artist=v.artist;s.cover=v.cover||'';save(s);
+    },onDelete:function(){removeSong(s.id);location.hash='';render()}});
+  }
+  function editLine(songId,lineId){
+    var s=byId(songId);if(!s)return;
+    var l=(s.lines||[]).find(function(x){return x.id===lineId});if(!l)return;
+    openSheet({title:t('editLineTitle'),fields:[
+      {id:'text',label:t('fLine'),value:l.text,multi:true},{id:'note',label:t('fNote'),value:l.note}
+    ],onSave:function(v){
+      if(!v.text){toast(t('lineEmpty'));return false}
+      s.lines=s.lines.map(function(x){return x.id===lineId?Object.assign({},x,{text:v.text,note:v.note}):x});
+      save(s);
+    },onDelete:function(){s.lines=s.lines.filter(function(x){return x.id!==lineId});save(s)}});
+  }
+
+  function openPaste(){
+    var s=byId(currentId());if(!s)return;
+    var ta=h('textarea',{class:'field',id:'pt',rows:6,placeholder:t('pastePh')});
+    var picks=h('div',{id:'picks'});
+    var rows=[];
+    var go=h('button',{class:'btn',type:'button'},t('parse'));
+    var add=h('button',{class:'btn',type:'submit',hidden:true},t('addMarked'));
+    go.addEventListener('click',function(){
+      var seen={},list=[];
+      ta.value.split(/\r?\n/).forEach(function(raw){
+        var t=raw.trim();
+        if(!t||/^\[.*\]$/.test(t)||seen[t])return;
+        seen[t]=1;list.push(t);
+      });
+      picks.textContent='';rows=[];
+      if(!list.length){toast(t('needText'));return}
+      list.forEach(function(t){
+        var b=h('button',{class:'pick',type:'button','aria-pressed':'false'},t);
+        b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+        rows.push({t:t,b:b});picks.append(b);
+      });
+      ta.parentNode.hidden=true;go.hidden=true;add.hidden=false;
+    });
+    var form=h('form',{class:'sheet'},
+      h('h3',{},t('pasteTitle')),
+      h('label',{for:'pt'},t('fText'),ta),
+      h('div',{class:'warn'},t('pasteHint')),
+      picks,
+      h('div',{class:'row'},go,add,h('button',{class:'btn ghost',type:'button',onclick:closeSheet},t('cancel')))
+    );
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var out=[],cur=null;
+      rows.forEach(function(r){
+        if(r.b.getAttribute('aria-pressed')==='true'){cur=cur===null?r.t:cur+'\n'+r.t}
+        else if(cur!==null){out.push(cur);cur=null}
+      });
+      if(cur!==null)out.push(cur);
+      if(!out.length){toast(t('needPick'));return}
+      s.lines=(s.lines||[]).concat(out.map(function(t){return {id:rid('l'),text:t,note:'',fav:false}}));
+      save(s);closeSheet();toast(t('added')+out.length);
+    });
+    var scrim=h('div',{class:'scrim',onclick:function(e){if(e.target===scrim)closeSheet()}},form);
+    $('#layer').textContent='';$('#layer').append(scrim);ta.focus();
+  }
+
+  /* ---------- события ---------- */
+  $('#fab').addEventListener('click',newSong);
+  $('#back').addEventListener('click',function(){location.hash=''});
+  $('#editsong').addEventListener('click',editSong);
+  $('#pastebtn').addEventListener('click',openPaste);
+  $('#addline').addEventListener('submit',function(e){
+    e.preventDefault();
+    var s=byId(currentId());if(!s)return;
+    var t=$('#nl').value.trim();if(!t){toast(t('needLine'));return}
+    s.lines=(s.lines||[]).concat([{id:rid('l'),text:t,note:$('#nn').value.trim(),fav:false}]);
+    $('#nl').value='';$('#nn').value='';
+    save(s);
+  });
+  $('#q').addEventListener('input',function(){renderSongs();if(tab==='lines')renderAll()});
+  function setTab(t){
+    tab=t;
+    $('#tab-songs').setAttribute('aria-selected',t==='songs');
+    $('#tab-lines').setAttribute('aria-selected',t==='lines');
+    $('#p-songs').hidden=t!=='songs';$('#p-lines').hidden=t!=='lines';
+    render();
+  }
+  $('#tab-songs').addEventListener('click',function(){setTab('songs')});
+  $('#tab-lines').addEventListener('click',function(){setTab('lines')});
+  $('#favonly').addEventListener('click',function(){
+    favOnly=!favOnly;$('#favonly').setAttribute('aria-pressed',favOnly);renderAll();
+  });
+  $('#rerand').addEventListener('click',pickRandom);
+  window.addEventListener('hashchange',function(){closeSheet();render()});
+
+  /* ---------- настройки и Spotify ---------- */
+  var X={
+    ru:['Настройки','Язык','Тема','Авто','Светлая','Тёмная','Client ID из Spotify Developer Dashboard','Redirect URI (добавь в настройках приложения Spotify)','Войти в Spotify','Выйти из Spotify','Добавить из Spotify','Поиск в Spotify (пусто: любимые треки)','Spotify не ответил','Вход работает только по https или с адреса 127.0.0.1','Закрыть','Впиши Client ID','Ещё'],
+    en:['Settings','Language','Theme','Auto','Light','Dark','Client ID from Spotify Developer Dashboard','Redirect URI (add it in your Spotify app settings)','Log in to Spotify','Log out of Spotify','Add from Spotify','Search Spotify (empty: liked songs)','Spotify didn’t respond','Login works only over https or from 127.0.0.1','Close','Enter the Client ID','More'],
+    uk:['Налаштування','Мова','Тема','Авто','Світла','Темна','Client ID зі Spotify Developer Dashboard','Redirect URI (додай у налаштуваннях застосунку Spotify)','Увійти в Spotify','Вийти зі Spotify','Додати зі Spotify','Пошук у Spotify (порожньо: улюблені треки)','Spotify не відповів','Вхід працює лише через https або з 127.0.0.1','Закрити','Впиши Client ID','Ще'],
+    be:['Налады','Мова','Тэма','Аўта','Светлая','Цёмная','Client ID са Spotify Developer Dashboard','Redirect URI (дадай у наладах праграмы Spotify)','Увайсці ў Spotify','Выйсці са Spotify','Дадаць са Spotify','Пошук у Spotify (пуста: любімыя трэкі)','Spotify не адказаў','Уваход працуе толькі праз https або з 127.0.0.1','Закрыць','Упішы Client ID','Яшчэ'],
+    es:['Ajustes','Idioma','Tema','Auto','Claro','Oscuro','Client ID del Spotify Developer Dashboard','Redirect URI (añádela en tu app de Spotify)','Entrar en Spotify','Salir de Spotify','Añadir desde Spotify','Buscar en Spotify (vacío: tus me gusta)','Spotify no respondió','El acceso solo funciona con https o desde 127.0.0.1','Cerrar','Escribe el Client ID','Más'],
+    de:['Einstellungen','Sprache','Design','Auto','Hell','Dunkel','Client ID aus dem Spotify Developer Dashboard','Redirect URI (in deiner Spotify-App eintragen)','Bei Spotify anmelden','Von Spotify abmelden','Aus Spotify hinzufügen','Spotify durchsuchen (leer: Lieblingssongs)','Spotify antwortet nicht','Anmeldung geht nur über https oder von 127.0.0.1','Schließen','Client ID eingeben','Mehr'],
+    fr:['Réglages','Langue','Thème','Auto','Clair','Sombre','Client ID du Spotify Developer Dashboard','Redirect URI (à ajouter dans ton app Spotify)','Se connecter à Spotify','Se déconnecter de Spotify','Ajouter depuis Spotify','Chercher sur Spotify (vide : titres likés)','Spotify n’a pas répondu','La connexion exige https ou 127.0.0.1','Fermer','Saisis le Client ID','Plus']
+  };
+  var XK='settings language theme auto light dark cid redirect spLogin spLogout spAdd spSearch spErr spHost close needCid more'.split(' ');
+  Object.keys(X).forEach(function(l){XK.forEach(function(k,i){I18N[l][k]=X[l][i]})});
+
+  var CID='moi-strochki-sp-cid', TOK='moi-strochki-sp-token', VER='moi-strochki-sp-verifier';
+  function redirectUri(){return location.origin+location.pathname}
+  function tok(){try{return JSON.parse(get(TOK)||'null')}catch(e){return null}}
+  function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  async function spLogin(){
+    var ok=location.protocol==='https:'||location.hostname==='127.0.0.1';
+    if(!ok||!window.crypto||!crypto.subtle){toast(t('spHost'));return}
+    if(!get(CID)){toast(t('needCid'));return}
+    var v=b64(crypto.getRandomValues(new Uint8Array(48))), st=b64(crypto.getRandomValues(new Uint8Array(12)));
+    set(VER,v+' '+st);
+    var ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+    location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:get(CID),response_type:'code',redirect_uri:redirectUri(),scope:'user-library-read',state:st,code_challenge_method:'S256',code_challenge:ch});
+  }
+  async function spToken(params){
+    params.client_id=get(CID);
+    var r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams(params)});
+    if(!r.ok){if(r.status===400)set(TOK,'');throw new Error(r.status)}
+    var j=await r.json(), old=tok()||{};
+    set(TOK,JSON.stringify({a:j.access_token,r:j.refresh_token||old.r,e:Date.now()+(j.expires_in-60)*1000}));
+  }
+  async function spReturn(){
+    var q=new URLSearchParams(location.search), v=get(VER).split(' ');
+    if(!v[0]||!q.get('state')||q.get('state')!==v[1])return;
+    set(VER,'');history.replaceState(null,'',redirectUri()+location.hash);
+    if(!q.get('code'))return;
+    try{await spToken({grant_type:'authorization_code',code:q.get('code'),redirect_uri:redirectUri(),code_verifier:v[0]});openSpotifyPicker()}
+    catch(e){toast(t('spErr'))}
+  }
+  async function spApi(path){
+    if(tok().e<Date.now())await spToken({grant_type:'refresh_token',refresh_token:tok().r});
+    var r=await fetch('https://api.spotify.com/v1/'+path,{headers:{Authorization:'Bearer '+tok().a}});
+    if(!r.ok)throw new Error(r.status);
+    return r.json();
+  }
+  function sheet(title){
+    var box=h('div',{class:'sheet',role:'dialog','aria-modal':'true'},h('h3',{},title));
+    var scrim=h('div',{class:'scrim'},box);
+    scrim.addEventListener('click',function(e){if(e.target===scrim)closeSheet()});
+    $('#layer').textContent='';$('#layer').append(scrim);
+    return box;
+  }
+  function button(key,fn,cls){var b=h('button',{class:cls||'btn ghost',type:'button'},t(key));b.addEventListener('click',fn);return b}
+  function select(box,key,opts,val,fn){
+    var sel=h('select',{class:'field'});
+    opts.forEach(function(o){sel.append(h('option',{value:o[0]},o[1]))});
+    sel.value=val;sel.addEventListener('change',function(){fn(sel.value)});
+    box.append(h('label',{},t(key),sel));
+  }
+  function openSettings(){
+    var box=sheet(t('settings'));
+    var names=[['','Auto'],['ru','Русский'],['en','English'],['uk','Українська'],['be','Беларуская'],['es','Español'],['de','Deutsch'],['fr','Français']];
+    names[0][1]=t('auto');
+    select(box,'language',names,get(SL),function(v){setLang(v);applyStatic();setSync(syncKey);render();openSettings()});
+    select(box,'theme',[['',t('auto')],['light',t('light')],['dark',t('dark')]],get(TH),setTheme);
+    box.append(h('h3',{},'Spotify'));
+    if(tok()){
+      box.append(button('spAdd',openSpotifyPicker,'btn'),button('spLogout',function(){set(TOK,'');openSettings()}));
+    }else{
+      var id=h('input',{class:'field',autocomplete:'off',spellcheck:'false'});id.value=get(CID);
+      id.addEventListener('input',function(){set(CID,id.value.trim())});
+      var uri=h('input',{class:'field',readonly:''});uri.value=redirectUri();
+      box.append(h('label',{},t('cid'),id),h('label',{},t('redirect'),uri),button('spLogin',spLogin,'btn'));
+    }
+    box.append(button('close',closeSheet));
+  }
+  function openSpotifyPicker(){
+    var box=sheet(t('spAdd'));box.classList.add('picker');
+    var q=h('input',{class:'field',type:'search',placeholder:t('spSearch')}), list=h('div',{id:'picks'});
+    var offset=0, run=0, timer;
+    var more=button('more',function(){load()});
+    async function load(){
+      var me=++run, term=q.value.trim();more.hidden=true;
+      try{
+        var j=await spApi(term?'search?type=track&limit=10&offset='+offset+'&q='+encodeURIComponent(term):'me/tracks?limit=20&offset='+offset);
+        if(me!==run)return;
+        var page=term?j.tracks:j, items=page.items.map(function(x){return term?x:x.track}).filter(Boolean);
+        items.forEach(function(tr){
+          var img=(tr.album.images[1]||tr.album.images[0]||{}).url;
+          var artist=tr.artists.map(function(a){return a.name}).join(', ');
+          var b=h('button',{class:'pick hit',type:'button'},h('img',{src:img||'',alt:''}),h('span',{class:'who'},h('b',{},tr.name),h('small',{},artist)),h('span',{class:'plus','aria-hidden':'true'},'+'));
+          b.addEventListener('click',function(){b.disabled=true;addTrack(tr.name,artist,img,tr.id)});
+          list.append(b);
+        });
+        offset+=items.length;more.hidden=!page.next;
+        if(!offset)list.textContent=t('nothingFound');
+      }catch(e){if(me===run)toast(t('spErr'))}
+    }
+    q.addEventListener('input',function(){run++;clearTimeout(timer);timer=setTimeout(function(){offset=0;list.textContent='';load()},350)});
+    box.append(q,list,more,button('close',closeSheet));
+    load();
+  }
+  async function addTrack(title,artist,img,spid){
+    var old=songs.find(function(s){return s.title===title&&s.artist===artist});
+    if(old){if(!old.spid){old.spid=spid;save(old)}closeSheet();location.hash='song-'+old.id;return}
+    var cover='';
+    try{if(img)cover=await readCover(await (await fetch(img)).blob())}catch(e){toast(t('imgFail'))}
+    var s={id:rid('s'),title:title,artist:artist,cover:cover,spid:spid,lines:[],createdAt:Date.now(),updatedAt:Date.now()};
+    save(s);closeSheet();toast(t('added')+title);
+  }
+  $('#gear').addEventListener('click',openSettings);
+
+  applyStatic();
+  render();
+  boot().then(spReturn);
+})();
+</script>
+
+</body></html>
