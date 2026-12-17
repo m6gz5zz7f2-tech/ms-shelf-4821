@@ -221,6 +221,10 @@ a.act{text-decoration:none;color:var(--accent)}
 }
 @media (min-width:1400px){.wrap{max-width:1040px;zoom:1.15}}
 @media (min-width:2000px){.wrap{zoom:1.4}}
+/* ровная сетка: карточки прижаты к верху ряда */
+.grid{align-items:start}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%}
+.tile .case{width:100%}
 </style>
 
 <div class="ambient" aria-hidden="true"></div>
