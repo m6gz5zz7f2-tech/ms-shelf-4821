@@ -188,6 +188,17 @@ a.act{text-decoration:none;color:var(--accent)}
 .sortrow{display:flex;justify-content:flex-end;margin-bottom:14px}
 .sortrow select{font:600 14px var(--font);border-radius:999px;color:var(--fg)}
 .sortrow option{color:#000;background:#fff}
+.sticky{flex-wrap:wrap}
+.sticky .search{flex:1 1 180px}
+.sortrow{justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sorter{margin-left:auto}
+.sorter[hidden]{display:none}
+.sorter button{padding:6px 12px;font-size:13px}
+.sorter button[aria-pressed="true"]{color:var(--fg);background:var(--glass-strong);box-shadow:inset 0 1px 0 var(--glass-hi),0 2px 8px rgba(0,0,0,.12)}
+.artist{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 16px 10px 10px;border-radius:999px;margin-bottom:8px}
+.artist b{flex:1;min-width:0;overflow-wrap:anywhere}
+.artist small{color:var(--muted);font-size:13px}
+.disc.mid{width:48px;flex:none}
 </style>
 
 <div class="ambient" aria-hidden="true"></div>
@@ -205,10 +216,15 @@ a.act{text-decoration:none;color:var(--accent)}
       <div class="seg glass" role="tablist">
         <button role="tab" id="tab-songs" aria-selected="true" data-i18n="tabDiscs">Диски</button>
         <button role="tab" id="tab-lines" aria-selected="false" data-i18n="tabLines">Строчки</button>
+        <button role="tab" id="tab-artists" aria-selected="false" data-i18n="tabArtists"></button>
       </div>
       <input class="search glass" id="q" type="search" placeholder="Поиск" data-i18n-ph="search" data-i18n-aria="search" autocomplete="off" aria-label="Поиск">
     </div>
-    <div class="sortrow"><select class="chip glass" id="sort" data-i18n-aria="sort"><option value="date" data-i18n="byDate"></option><option value="name" data-i18n="byName"></option><option value="artist" data-i18n="byArtist"></option></select></div>
+    <div class="sortrow">
+      <button class="pill glass" id="who" hidden></button>
+      <div class="seg glass sorter" id="sort" role="group" data-i18n-aria="sort"><button data-s="date" data-i18n="sDate"></button><button data-s="name" data-i18n="sName"></button><button data-s="artist" data-i18n="sArtist"></button></div>
+    </div>
+    <div id="p-artists" hidden></div>
     <div id="p-songs"><div class="grid" id="songs"></div></div>
     <div id="p-lines" hidden>
       <div class="rand glass" id="rand" hidden>
@@ -496,7 +512,9 @@ a.act{text-decoration:none;color:var(--accent)}
   function byId(id){return songs.find(function(s){return s.id===id})}
   function currentId(){var m=/^#song-(.+)$/.exec(location.hash);return m?m[1]:null}
   var SORT='moi-strochki-sort';
-  function sortBy(){var v=$('#sort').value;return v||'date'}
+  function sortBy(){return get(SORT)||'date'}
+  var who='';
+  function names(s){return (s.artist||t('noArtist')).split(', ')}
   function cmp(a,b){return String(a||'').localeCompare(String(b||''),lang,{sensitivity:'base',numeric:true})}
   function added(l){return parseInt(String(l.id).slice(1,-5),36)||0}
   function byDate(a,b){return (b.createdAt||0)-(a.createdAt||0)}
@@ -547,7 +565,7 @@ a.act{text-decoration:none;color:var(--accent)}
   function renderSongs(){
     var box=$('#songs');box.textContent='';
     var q=$('#q').value.trim().toLowerCase();
-    var list=sortedSongs().filter(function(s){
+    var list=sortedSongs().filter(function(s){return !who||names(s).indexOf(who)>=0}).filter(function(s){
       return matches(s.title,q)||matches(s.artist,q)||(s.lines||[]).some(function(l){return matches(l.text,q)||matches(l.note,q)});
     });
     if(!loaded){box.style.display='block';box.append(h('div',{class:'empty'},t('loading')));return}
@@ -571,6 +589,17 @@ a.act{text-decoration:none;color:var(--accent)}
     });
   }
 
+  function renderArtists(){
+    var box=$('#p-artists'), q=$('#q').value.trim().toLowerCase(), all=new Map();
+    songs.forEach(function(s){names(s).forEach(function(n){all.set(n,(all.get(n)||[]).concat([s]))})});
+    box.textContent='';
+    Array.from(all.keys()).filter(function(n){return matches(n,q)}).sort(cmp).forEach(function(n){
+      var list=all.get(n), b=h('button',{class:'artist glass'},discNode(list.find(function(s){return s.cover})||list[0],'mid'),h('b',{},n),h('small',{},pl('disc',list.length)));
+      b.addEventListener('click',function(){$('#q').value='';setTab('songs');who=n;render()});
+      box.append(b);
+    });
+    if(!box.firstChild)box.append(h('div',{class:'empty'},t(q?'nothingFound':'shelfEmpty')));
+  }
   function pickRandom(){
     var pool=allLines();
     randPick=pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
@@ -656,7 +685,9 @@ a.act{text-decoration:none;color:var(--accent)}
   function render(){
     showView();
     $('#count').textContent=loaded?t('collection')+' · '+pl('disc',songs.length):t('collection');
-    renderSongs();
+    renderSongs();renderArtists();
+    $('#sort').hidden=tab==='artists';
+    $('#who').hidden=!who||tab!=='songs';$('#who').textContent=who+'  ✕';
     if(tab==='lines'){renderAll();if(!randPick)pickRandom();else renderRand()}
     paintBg();
     if(currentId()){renderSong();renderPlayer()}
@@ -802,11 +833,14 @@ a.act{text-decoration:none;color:var(--accent)}
     $('#nl').value='';$('#nn').value='';
     save(s);
   });
-  $('#q').addEventListener('input',function(){renderSongs();if(tab==='lines')renderAll()});
+  $('#q').addEventListener('input',function(){renderSongs();renderArtists();if(tab==='lines')renderAll()});
   function setTab(t){
     tab=t;
     $('#tab-songs').setAttribute('aria-selected',t==='songs');
     $('#tab-lines').setAttribute('aria-selected',t==='lines');
+    if(t!=='songs')who='';
+    $('#tab-artists').setAttribute('aria-selected',t==='artists');
+    $('#p-artists').hidden=t!=='artists';
     $('#p-songs').hidden=t!=='songs';$('#p-lines').hidden=t!=='lines';
     render();
   }
@@ -834,6 +868,8 @@ a.act{text-decoration:none;color:var(--accent)}
   var SX={"ru": ["Сортировка", "По дате добавления", "По алфавиту", "По артисту"], "en": ["Sort", "By date added", "Alphabetical", "By artist"], "uk": ["Сортування", "За датою додавання", "За алфавітом", "За виконавцем"], "be": ["Сартаванне", "Па даце дадання", "Па алфавіце", "Па выканаўцы"], "es": ["Ordenar", "Por fecha", "Alfabético", "Por artista"], "de": ["Sortierung", "Nach Datum", "Alphabetisch", "Nach Interpret"], "fr": ["Tri", "Par date d’ajout", "Alphabétique", "Par artiste"]};
   Object.keys(SX).forEach(function(l){['sort','byDate','byName','byArtist'].forEach(function(k,i){I18N[l][k]=SX[l][i]})});
 
+  var AX={"ru": ["Исполнители", "Дата", "А–Я", "Артист"], "en": ["Artists", "Date", "A–Z", "Artist"], "uk": ["Виконавці", "Дата", "А–Я", "Артист"], "be": ["Выканаўцы", "Дата", "А–Я", "Артыст"], "es": ["Artistas", "Fecha", "A–Z", "Artista"], "de": ["Interpreten", "Datum", "A–Z", "Interpret"], "fr": ["Artistes", "Date", "A–Z", "Artiste"]};
+  Object.keys(AX).forEach(function(l){['tabArtists','sDate','sName','sArtist'].forEach(function(k,i){I18N[l][k]=AX[l][i]})});
   var CID='moi-strochki-sp-cid', TOK='moi-strochki-sp-token', VER='moi-strochki-sp-verifier';
   function redirectUri(){return location.origin+location.pathname}
   function tok(){try{return JSON.parse(get(TOK)||'null')}catch(e){return null}}
@@ -933,8 +969,11 @@ a.act{text-decoration:none;color:var(--accent)}
     var s={id:rid('s'),title:title,artist:artist,cover:cover,spid:spid,lines:[],createdAt:Date.now(),updatedAt:Date.now()};
     save(s);closeSheet();toast(t('added')+title);
   }
-  $('#sort').value=get(SORT)||'date';
-  $('#sort').addEventListener('change',function(){set(SORT,this.value);render()});
+  function paintSort(){document.querySelectorAll('#sort button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===sortBy())})}
+  document.querySelectorAll('#sort button').forEach(function(b){b.addEventListener('click',function(){set(SORT,b.getAttribute('data-s'));paintSort();render()})});
+  paintSort();
+  $('#tab-artists').addEventListener('click',function(){who='';setTab('artists')});
+  $('#who').addEventListener('click',function(){who='';render()});
   $('#gear').addEventListener('click',openSettings);
 
   applyStatic();
